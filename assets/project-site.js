@@ -97,7 +97,7 @@
     links.forEach(function (a, i) { if (i) a.classList.remove("special"); });
 
     var hero = h("div", null,
-      h("p", { class: "pg-eyebrow" }, h("a", { href: "/projects.html", style: "text-decoration:none" }, "← Fun Code")),
+      h("p", { class: "pg-eyebrow" }, h("a", { href: "/projects.html", style: "text-decoration:none" }, "← Fun")),
       h("div", { class: "pj-hero-meta" },
         s.stage ? h("span", { class: "pj-stage", text: s.stage }) : null,
         s.kind ? h("span", { class: "pj-stage", text: s.kind }) : null,
