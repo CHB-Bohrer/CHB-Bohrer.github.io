@@ -152,7 +152,7 @@ a.btn.special:hover::after{transform:translateX(3px)}
 .content p + p{margin-top:1rem}
 .content p.body,.content .bio p{color:var(--ink);opacity:.94}
 .content .body{margin-top:1.2rem;font-size:clamp(1.1rem,1.4vw,1.45rem);line-height:1.6}
-#one{--sb:var(--b1)}#two{--sb:var(--red)}#three{--sb:var(--b3)}
+#one{--sb:var(--b1)}#two{--sb:var(--red)}
 #two{background-image:radial-gradient(70% 90% at 0% 100%,var(--red-hi),transparent 70%)}
 /* career track under the PI name: a line with one dot per step */
 .path{list-style:none;margin:1.7rem 0 .4rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;border-top:1px solid var(--line)}
@@ -172,25 +172,6 @@ a.btn.special:hover::after{transform:translateX(3px)}
 .pw picture{display:contents}
 .spot .image.pw{display:grid;place-items:center;padding:clamp(14px,1.8vw,26px);background:#8B0A17}
 .photo{display:block;width:min(100%,380px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:8px;box-shadow:0 20px 44px -14px rgba(40,0,6,.6),0 0 0 1px rgba(255,255,255,.08)}
-/* image side: interactive figure */
-#figpanel{--ink:#E6E9EE;--muted:#98A0AD;--rule:#2E3540;--accent:#FF5A74;--panel:#0E1116;--fig:#07090C;color:#E6E9EE;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(12px,1.8vw,26px)}
-.fp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px}
-.fp-r{display:flex;flex-direction:column;gap:12px;min-width:0}
-.fp-c{position:relative;min-width:0}
-.fp-t{position:absolute;top:0;left:0;font:500 11.5px/1 var(--mono);color:#98A0AD}
-#figpanel canvas{display:block;width:100%;touch-action:none}
-#cg{aspect-ratio:1/1}#cr{aspect-ratio:11/6}#cc{aspect-ratio:11/4}
-.fp-ctl{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid #232A33}
-.fp-ctl label{display:flex;justify-content:space-between;font:400 .8rem/1.3 var(--mono);color:#E6E9EE}
-.fp-ctl input[type=range]{width:100%;margin:8px 0 0;accent-color:#FF5A74}
-.presets{display:flex;flex-wrap:wrap;gap:8px}
-.presets button{font:400 .78rem/1 var(--mono);background:transparent;color:#E6E9EE;border:1px solid #3A4150;border-radius:2rem;padding:10px 14px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
-.presets button:hover{border-color:#FF5A74;color:#FF9AAB}
-.presets button[aria-pressed="true"]{background:#C8102E;border-color:#C8102E;color:#fff}
-.readout{display:flex;flex-wrap:wrap;gap:4px 22px;font:400 .78rem/1.4 var(--mono);color:#98A0AD;font-variant-numeric:tabular-nums}
-.readout b{font-weight:500;color:#E6E9EE}
-.fp-cap{font:400 .78rem/1.55 var(--mono);color:#98A0AD}
-.fp-cap b{font-weight:500;color:#E6E9EE}
 @media (pointer:coarse){.presets button{min-height:44px}}
 /* text extras */
 .minilist{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
@@ -436,7 +417,6 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
   body{font-size:17px}
   .path{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;border-top:0}
   .path li{border-top:1px solid var(--line)}
-  .fp-grid{grid-template-columns:1fr}
   .yg{grid-template-columns:1fr;gap:6px}
   .yg h3{position:static;font-size:1.5rem}
   .cv-row{grid-template-columns:1fr;gap:2px}
@@ -587,36 +567,6 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
   </div>
 </section>
 
-<section id="three" class="spot">
-  <div class="image" id="figpanel">
-    <div class="fp-grid">
-      <div class="fp-c"><span class="fp-t">a</span><canvas id="cg" role="img" aria-label="Schematic nucleus with two genes on the same chromosome. A slider sets the distance between them. A dashed ring marks 300 nanometers around gene A."></canvas></div>
-      <div class="fp-r">
-        <div class="fp-c"><span class="fp-t">b</span><canvas id="cr" role="img" aria-label="Simulated on and off activity of the two genes over the last 20 seconds. When the genes are close, their bursts line up."></canvas></div>
-        <div class="fp-c"><span class="fp-t">c</span><canvas id="cc" role="img" aria-label="Curve of how strongly gene B follows gene A against distance, with a marker at the current distance. The curve falls steeply near 300 nanometers."></canvas></div>
-      </div>
-    </div>
-    <div class="fp-ctl">
-      <div>
-        <label for="dist"><span>Distance between genes A and B</span><output id="dout" for="dist">600 nm</output></label>
-        <input id="dist" type="range" min="60" max="800" step="10" value="600">
-      </div>
-      <div class="presets" role="group" aria-label="Presets"><button type="button" data-d="120">Close</button><button type="button" data-d="300">At threshold</button><button type="button" data-d="650">Far</button><button type="button" id="playbtn">Pause</button></div>
-      <div class="readout"><span>Model coupling: <b id="rcoup">0%</b></span><span>Measured coordination, last 20 s: <b id="rcorr">0.00</b></span></div>
-    </div>
-    <p class="fp-cap"><b>Illustrative model, not data.</b> Two genes burst independently when far apart and increasingly in step as they get closer. Drag the slider and watch panel b.</p>
-  </div>
-  <div class="content">
-    <div class="rv">
-      <h2>Distance decides</h2>
-      <p class="major">Papers on this question</p>
-      <p class="body">In single cells, spatial proximity under about 300 nm, not distance along the genome, predicts coordinated transcriptional bursting.</p>
-      <ul class="minilist" id="selpubs"></ul>
-      <div class="actions"><a class="btn" href="#publications">All publications</a></div>
-    </div>
-  </div>
-</section>
-
 <section id="news" class="wrap">
   <div class="head rv"><h2>News</h2><p class="major">Recent papers, talks and lab updates</p></div>
   <div class="news-grid">
@@ -722,7 +672,7 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 <script src="assets/learned.js"></script>
 <script>
 /* =====================================================================
-   PUBLICATIONS: EDIT HERE. One list feeds the Distance decides list (see SEL below), Publications and the CV.
+   PUBLICATIONS: EDIT HERE. One list feeds Publications and the CV.
    Fields: y year, t title, a short authors, f full authors, j journal, v date/volume/pages,
    doi, u link, pre (preprint), rev (review), d description, own (description written by you, so no AI badge),
    tp topics for the publication map (any of the keys in TOPICS below).
@@ -863,11 +813,6 @@ const italicize=t=>E(t).replace(/(Escherichia coli|E\. coli|Drosophila)/g,"<em>$
 const hiA=t=>E(t).replace(/Bohrer CH/g,"<b>Bohrer CH</b>").replace(/^Bohrer\b/,"<b>Bohrer</b>").replace(/, Bohrer\b/,", <b>Bohrer</b>");
 const find=k=>PUBS.find(p=>p.t.startsWith(k));
 const ico=(n,c)=>`<svg class="ic ${c||""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-
-/* ---------- Selected results ---------- */
-const SEL=["Synthetic analysis of chromatin tracing","A methodology to reduce the localization error","Enhancer-promoter proximity predicts transcriptional competence"];
-document.getElementById("selpubs").innerHTML=SEL.map(find).filter(Boolean).map(p=>`<li><span class="y">${p.y}</span><span><a href="${link(p)}" target="_blank" rel="noopener">${italicize(p.t)}</a><span class="j">${E(p.j)}${p.pre?'<span class="tag">Preprint</span>':""}</span></span></li>`).join("");
-
 
 /* ---------- News + social links ---------- */
 (function(){
@@ -1029,7 +974,7 @@ Learned.mountFactBox(document.getElementById("rfact"),document.getElementById("r
 (function(){
   if(!("IntersectionObserver" in window))return;
   const links=[...document.querySelectorAll("#menu a[data-s]")],ids=["two","four","news","publications","cv","contact"];
-  const all=["banner","one","four","two","three","news","publications","cv","join","contact"],seen=new Set();
+  const all=["banner","one","four","two","news","publications","cv","join","contact"],seen=new Set();
   const set=id=>links.forEach(a=>a.dataset.s===id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
   const io=new IntersectionObserver(es=>{
     es.forEach(e=>e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id));
@@ -1316,118 +1261,6 @@ build();draw();requestAnimationFrame(loop);
 })();
 </script>
 
-<script>
-/* ---------- Figure 1: two genes, one slider ---------- */
-(function(){
-"use strict";
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $=id=>document.getElementById(id);
-const cg=$("cg"),cr=$("cr"),cc=$("cc"),xg=cg.getContext("2d"),xr=cr.getContext("2d"),xc=cc.getContext("2d");
-const slider=$("dist"),dout=$("dout"),rcoup=$("rcoup"),rcorr=$("rcorr"),playbtn=$("playbtn");
-const N=200,TICK=.1,P_ON=.03,P_OFF=.15;
-let d=+slider.value,running=!reduce,visible=true,acc=0,lastT=0;
-const A=[],B=[];
-const w=dd=>1/(1+Math.exp((dd-300)/45));
-const css=n=>getComputedStyle(document.getElementById("figpanel")).getPropertyValue(n).trim();
-function fit(c,x){const dpr=Math.min(2,window.devicePixelRatio||1),W=c.clientWidth,H=c.clientHeight;if(!W||!H)return null;if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}x.setTransform(dpr,0,0,dpr,0,0);return [W,H];}
-function chain(prev){return prev?(Math.random()<P_OFF?0:1):(Math.random()<P_ON?1:0);}
-function step(){
-  const a=A.length?chain(A[A.length-1]):0;
-  let b;
-  if(B.length){b=Math.random()<w(d)?a:chain(B[B.length-1]);}else b=0;
-  A.push(a);B.push(b);if(A.length>N){A.shift();B.shift();}
-}
-function pearson(){
-  const n=A.length;if(n<20)return 0;let sa=0,sb=0;for(let i=0;i<n;i++){sa+=A[i];sb+=B[i];}
-  const ma=sa/n,mb=sb/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){const da=A[i]-ma,db=B[i]-mb;c+=da*db;va+=da*da;vb+=db*db;}
-  return va>0&&vb>0?c/Math.sqrt(va*vb):0;
-}
-function lab(x,t,px,py,col,al){x.font='400 11px "IBM Plex Mono",ui-monospace,monospace';x.fillStyle=col;x.textAlign=al||"left";x.fillText(t,px,py);}
-
-function drawGeo(){
-  const f=fit(cg,xg);if(!f)return;const [W,H]=f,x=xg;x.clearRect(0,0,W,H);
-  const ink=css("--ink"),muted=css("--muted"),rule=css("--rule"),acc=css("--accent"),panel=css("--panel");
-  // nucleus
-  x.beginPath();x.ellipse(W*.5,H*.5,W*.47,H*.45,0,0,Math.PI*2);x.fillStyle=panel;x.fill();x.strokeStyle=rule;x.lineWidth=1.2;x.stroke();
-  const sc=(W*.50)/800,ang=-22*Math.PI/180;
-  const ax=W*.27,ay=H*.62,bx=ax+d*sc*Math.cos(ang)*-1*-1,by=ay+d*sc*Math.sin(ang);
-  // chromatin fiber (decorative), passes through both loci
-  const pts=[[W*.12,H*.86],[W*.19,H*.72],[ax,ay],[ax+(bx-ax)*.5+W*.02,ay+(by-ay)*.5+H*.13*(1-d/900)],[bx,by],[bx+W*.08,by-H*.14],[W*.86,H*.30]];
-  x.beginPath();x.moveTo(pts[0][0],pts[0][1]);
-  for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;x.quadraticCurveTo(pts[i][0],pts[i][1],mx,my);}
-  x.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
-  x.strokeStyle=muted;x.globalAlpha=.55;x.lineWidth=1.6;x.lineCap="round";x.stroke();x.globalAlpha=1;
-  // 300 nm ring around A
-  x.beginPath();x.arc(ax,ay,300*sc,0,Math.PI*2);x.setLineDash([4,4]);x.strokeStyle=d<=300?acc:muted;x.globalAlpha=d<=300?.9:.55;x.lineWidth=1.2;x.stroke();x.setLineDash([]);x.globalAlpha=1;
-  // distance line
-  x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.strokeStyle=ink;x.globalAlpha=.5;x.lineWidth=1;x.stroke();x.globalAlpha=1;
-  lab(x,"distance = "+Math.round(d)+" nm",W*.94,H*.93,ink,"right");
-  // loci
-  const on=[A[A.length-1],B[B.length-1]],pos=[[ax,ay,"gene A"],[bx,by,"gene B"]];
-  pos.forEach((p,i)=>{
-    if(on[i]){const g=x.createRadialGradient(p[0],p[1],2,p[0],p[1],22);g.addColorStop(0,acc);g.addColorStop(1,"rgba(0,0,0,0)");x.globalAlpha=.35;x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],22,0,Math.PI*2);x.fill();x.globalAlpha=1;}
-    x.beginPath();x.arc(p[0],p[1],7,0,Math.PI*2);x.fillStyle=on[i]?acc:muted;x.globalAlpha=on[i]?1:.7;x.fill();x.globalAlpha=1;x.strokeStyle=css("--fig");x.lineWidth=2;x.stroke();
-    lab(x,p[2],p[0]+(i?12:-6),p[1]+(i?-14:24),muted,i?"left":"center");
-  });
-  // scale bar 200 nm
-  x.beginPath();x.moveTo(W*.08,H*.93);x.lineTo(W*.08+200*sc,H*.93);x.strokeStyle=ink;x.lineWidth=1.5;x.stroke();lab(x,"200 nm",W*.08,H*.93-7,muted);
-}
-function drawRaster(){
-  const f=fit(cr,xr);if(!f)return;const [W,H]=f,x=xr;x.clearRect(0,0,W,H);
-  const ink=css("--ink"),muted=css("--muted"),rule=css("--rule"),acc=css("--accent");
-  const L=54,top=8,rowH=(H-top-24)/2-6,gap=12,pw=W-L-4;
-  [[A,"gene A",0],[B,"gene B",1]].forEach(([arr,name,r])=>{
-    const y=top+r*(rowH+gap);
-    x.fillStyle=css("--panel");x.fillRect(L,y,pw,rowH);
-    x.strokeStyle=rule;x.lineWidth=1;x.strokeRect(L+.5,y+.5,pw-1,rowH-1);
-    lab(x,name,0,y+rowH/2+4,muted);
-    const n=arr.length,bw=pw/N;
-    x.fillStyle=acc;
-    let i=0;while(i<n){if(arr[i]){let j=i;while(j<n&&arr[j])j++;const x0=L+(N-n+i)*bw;x.fillRect(x0,y+3,(j-i)*bw,rowH-6);i=j;}else i++;}
-  });
-  const yb=top+2*rowH+gap+16;lab(x,"20 s ago",L,yb,muted);lab(x,"now",L+pw,yb,muted,"right");
-  // shared-burst shading: draw thin line where both on
-  x.fillStyle=ink;x.globalAlpha=.85;const bw=pw/N,n=A.length;
-  for(let i=0;i<n;i++){if(A[i]&&B[i]){x.fillRect(L+(N-n+i)*bw,top+rowH+2,bw,gap-4);}}
-  x.globalAlpha=1;
-}
-function drawCurve(){
-  const f=fit(cc,xc);if(!f)return;const [W,H]=f,x=xc;x.clearRect(0,0,W,H);
-  const ink=css("--ink"),muted=css("--muted"),rule=css("--rule"),acc=css("--accent");
-  const L=34,R=8,T=8,Bm=22,pw=W-L-R,ph=H-T-Bm;
-  const X=v=>L+v/800*pw,Y=v=>T+(1-v)*ph;
-  x.strokeStyle=rule;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,T+ph);x.lineTo(L+pw,T+ph);x.stroke();
-  x.setLineDash([3,4]);x.beginPath();x.moveTo(X(300),T);x.lineTo(X(300),T+ph);x.stroke();x.setLineDash([]);
-  lab(x,"300",X(300),H-7,muted,"center");lab(x,"0",L,H-7,muted,"center");lab(x,"800 nm",L+pw,H-7,muted,"right");
-  lab(x,"1",L-6,T+8,muted,"right");lab(x,"0",L-6,T+ph,muted,"right");
-  x.beginPath();for(let v=0;v<=800;v+=8){const px=X(v),py=Y(w(v));v?x.lineTo(px,py):x.moveTo(px,py);}x.strokeStyle=ink;x.lineWidth=1.6;x.stroke();
-  const mx=X(d),my=Y(w(d));x.beginPath();x.arc(mx,my,5.5,0,Math.PI*2);x.fillStyle=acc;x.fill();x.strokeStyle=css("--fig");x.lineWidth=2;x.stroke();
-  x.save();x.translate(10,T+ph/2);x.rotate(-Math.PI/2);lab(x,"coupling",0,0,muted,"center");x.restore();
-}
-function readouts(){dout.textContent=Math.round(d)+" nm";rcoup.textContent=Math.round(w(d)*100)+"%";rcorr.textContent=pearson().toFixed(2);}
-function drawAll(){drawGeo();drawRaster();drawCurve();readouts();}
-function setD(v){d=+v;slider.value=d;document.querySelectorAll(".presets button[data-d]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.d===d)));drawAll();}
-
-for(let i=0;i<N;i++)step();
-slider.addEventListener("input",()=>setD(slider.value));
-document.querySelectorAll(".presets button[data-d]").forEach(b=>b.addEventListener("click",()=>setD(b.dataset.d)));
-function label(){playbtn.textContent=running?"Pause":"Play";}
-playbtn.addEventListener("click",()=>{running=!running;label();});
-label();
-if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(cr);
-function loop(t){
-  const dt=Math.min(.25,(t-lastT)/1000||0);lastT=t;
-  if(running&&visible){acc+=dt;let s=0;while(acc>=TICK&&s<5){step();acc-=TICK;s++;}if(s)drawAll();}
-  requestAnimationFrame(loop);
-}
-window.addEventListener("resize",drawAll);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
-new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
-setD(d);requestAnimationFrame(loop);
-})();
-
-</script>
 <script>
 /* ---------- Background field: faint chromatin traces, drawn once per size and theme ---------- */
 (function(){
