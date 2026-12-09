@@ -1,0 +1,73 @@
+{
+  "title": "DDC: pairwise distance distribution correction",
+  "tagline": "Removes blinking artifacts from single-molecule localization microscopy, so each fluorophore is counted once and clusters are not invented by blinks.",
+  "stage": "Python port, in development",
+  "kind": "Research software",
+  "as_of": "2026-12-09",
+  "about": [
+    "A fluorophore blinks, so it is localized many times. DDC compares the distances between localizations that are close in time with those far apart in time, learns how blinks are distributed, and keeps one localization per molecule. It needs no fluorophore calibration and works on any SMLM data set.",
+    "The method was published in Nature Methods in 2021. We are now porting the original MATLAB to Python, running it on the GPU, and wrapping it in DDC Studio, a local browser app. From here we will expand and improve on it."
+  ],
+  "links": [
+    {
+      "label": "Watch the tutorial",
+      "href": "/tutorials.html#ddc",
+      "primary": true
+    },
+    {
+      "label": "Read the paper (Nature Methods, 2021)",
+      "href": "https://doi.org/10.1038/s41592-021-01154-y"
+    },
+    {
+      "label": "Original MATLAB code",
+      "href": "https://github.com/XiaoLabJHU/DDC"
+    }
+  ],
+  "facts": [
+    {
+      "value": "Nature Methods 18, 669–677",
+      "label": "Bohrer et al., 2021"
+    },
+    {
+      "value": "0.5%",
+      "label": "count error on the simulated demo (804 found, 800 true)"
+    },
+    {
+      "value": "100k",
+      "label": "localizations per image by default; larger images are split"
+    },
+    {
+      "value": "CPU + GPU",
+      "label": "exact linking on the CPU, likelihood on the GPU when present"
+    }
+  ],
+  "works": [
+    "Python port matches the original MATLAB on reference data, run in Octave.",
+    "Recovers known molecule counts on simulated data with ground truth.",
+    "Reproduces the published example from the paper's user guide.",
+    "DDC Studio: load .mat or CSV, choose N, run, compare raw, corrected and truth, save .mat or CSV."
+  ],
+  "limits": [
+    "Not yet released publicly; the Python code is private while we develop it.",
+    "Very large single images (200k localizations and up) are slow; splitting is the practical route for now.",
+    "The suggested N from the Determine N curve can be too small; a larger N is safer."
+  ],
+  "gallery": [
+    {
+      "src": "img/results.jpg",
+      "alt": "DDC Studio after a run: data card, parameters, counts and the corrected image",
+      "caption": "After a run: 5,156 localizations become 804 molecules (800 true)."
+    },
+    {
+      "src": "img/counts.jpg",
+      "alt": "Charts of localizations per image, the MCMC search and the blink distance distribution",
+      "caption": "Counts per image, the MCMC search and the learned blink distribution."
+    },
+    {
+      "src": "img/determine-n.jpg",
+      "alt": "The Determine N curve leveling off with frame difference",
+      "caption": "Determine N: pick a frame gap at or beyond where the curve levels off."
+    }
+  ],
+  "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y"
+}

@@ -1,5 +1,5 @@
 {
-  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/.",
+  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code.",
   "groups": [
     {
       "id": "research",
@@ -56,6 +56,30 @@
       "tutorial": {
         "href": "/tutorials.html#sim-live-cell-analysis",
         "label": "Open the tutorial"
+      }
+    },
+    {
+      "slug": "ddc",
+      "repo": "CHB-Bohrer/ddc",
+      "private": true,
+      "group": "research",
+      "page": "/ddc/",
+      "title": "DDC",
+      "tagline": "Removes blinking artifacts from single-molecule localization microscopy, so each fluorophore is counted once.",
+      "stage": "Python port, in development",
+      "tags": [
+        "SMLM",
+        "blinking correction",
+        "Nature Methods 2021",
+        "GPU"
+      ],
+      "paper": {
+        "href": "https://doi.org/10.1038/s41592-021-01154-y",
+        "label": "Nature Methods paper"
+      },
+      "tutorial": {
+        "href": "/tutorials.html#ddc",
+        "label": "Watch the tutorial"
       }
     },
     {

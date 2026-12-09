@@ -37,14 +37,16 @@
     var tut = e.tutorial && e.tutorial.href ? { href: BL.safeUrl(e.tutorial.href, location.origin + "/"), label: e.tutorial.label || "Watch the tutorial" } : null;
     if (tut) { wayHref = tut.href; way = tut; }
     /* The card itself (its title, and so a click anywhere on it) leads to the tutorial when there is one. */
-    var href = wayHref || (r.live ? r.base : ghUrl(e.repo));
+    var href = wayHref || (r.live || e.private ? r.base : ghUrl(e.repo));
     var tags = (s.tags || e.tags || []).slice(0, 4);
 
     /* Tutorial first, then status, then code. */
     var links = [];
     if (wayHref) links.push(h("a", { class: "pj-go", href: wayHref, text: (way.label || "Open the tutorial") + " \u2192" }));
     if (r.live) links.push(h("a", { href: r.base, text: "Project status" }));
-    links.push(h("a", { href: ghUrl(e.repo), target: "_blank", rel: "noopener", text: "Code on GitHub" }));
+    /* A private repo would 404 for visitors: link its paper instead of the code, and skip the GitHub lookup. */
+    if (e.paper && e.paper.href) links.push(h("a", { href: BL.safeUrl(e.paper.href), target: "_blank", rel: "noopener", text: e.paper.label || "Paper" }));
+    if (!e.private) links.push(h("a", { href: ghUrl(e.repo), target: "_blank", rel: "noopener", text: "Code on GitHub" }));
 
     var pushed = h("span", { class: "pj-pushed" });
     var meta = h("div", { class: "pj-meta" }, s.as_of ? h("span", { text: "Status as of " + BL.dateLabel(s.as_of) }) : null, pushed);
@@ -60,7 +62,7 @@
       meta,
       h("div", { class: "pj-links" }, links));
 
-    BL.gh("/repos/" + e.repo).then(function (d) {
+    if (!e.private) BL.gh("/repos/" + e.repo).then(function (d) {
       if (d && d.pushed_at) pushed.textContent = "Code updated " + BL.ago(d.pushed_at);
     });
     return el;
