@@ -106,6 +106,13 @@ SC("bench", "Which optimizer is best?", fig("img/solver_benchmark.png", "Six sol
   ["The Gaussian empirical Bayes solver has the lowest error per position. But look at the right panel: its distances spread only three quarters as wide as the truth. We come back to that at the end.", (f) => f.hl([0.69, 0.64, 0.31, 0.12], "distances squeezed")],
 ], ["Run each solver: <code>lear correct ... --method greedy</code>, <code>--method sign</code>, <code>--method geb</code>", "Evaluate each one and compare the contact error"]);
 
+SC("beyond", "Beyond gradients", fig("img/new_solvers.png", "Approaches without gradients, on four data sets with a known answer"), [
+  ["We also tried approaches that do not walk downhill at all. Here they are on four data sets where the truth is known: the real example, the real example with uneven errors, and two simulations.", (f) => f.hl(null)],
+  ["Real cells differ a lot in how compact the whole fiber is. So we let the Bayesian solver give every cell its own compaction, learned from the data. That is the light green bar, scale mixture G E B. It has the lowest error everywhere.", (f) => f.hl([0.0, 0.0, 1.0, 0.31], "error reduction")],
+  ["But like every Bayesian average, it squeezes distances, and its contact maps are worse. Calibrated G E B fixes that: it keeps the direction of each correction and rescales it, locus by locus, until the distances spread as LEAR says they should.", (f) => f.hl([0.0, 0.66, 1.0, 0.34], "distance spread back near 1")],
+  ["The hybrid, in orange, averages sign descent and calibrated G E B. It beats sign descent on error on all four data sets, with contact maps just as good. It is the candidate for a new default.", (f) => f.hl([0.0, 0.33, 1.0, 0.32], "contact maps as good as sign")],
+], ["Try <code>lear correct ... --method hybrid</code> and <code>--method gebc</code>", "Compare both with <code>lear evaluate</code> against the default"]);
+
 SC("orig", "Same answer as the original script", fig("img/original_equivalence.png", "The original script versus LEAR's vectorized search"), [
   ["If you have results from the original script, you can reproduce them exactly. The method greedy is the same search, rewritten to run all loci at once.", (f) => f.hl(null)],
   ["The error distributions are on top of each other.", (f) => f.hl([0.0, 0.0, 0.34, 1.0], "error distributions")],
@@ -160,7 +167,7 @@ SC("spread", "LEAR or Gaussian EB?", (st) => A.spread(st), [
   ["Error widens every distance distribution.", (a) => a.step(1)],
   ["LEAR brings the spread back to the true spread, by construction. That is what you want for contact frequencies and distance distributions.", (a) => a.step(2)],
   ["The Gaussian empirical Bayes solver puts each single position closest to the truth, and reports an uncertainty for each one, and can even fill in missing loci. But it pulls distances in, so contacts are overcounted.", (a) => a.step(3)],
-  ["So: for distances and contact maps, use the default. For the best single positions, uncertainties, or filling gaps, use geb.", (a) => a.step(4)],
+  ["So: for distances and contact maps, use the default, or the hybrid, which mixes in the Bayesian answer and then restores the spread. For the best single positions, uncertainties, or filling gaps, use geb, or gebm, which allows each cell its own compaction.", (a) => a.step(4)],
 ]);
 
 SC("cheat", "Cheat sheet", (st) => new Reveal(st, `<h3>Cheat sheet</h3><table class="q">
@@ -168,12 +175,13 @@ SC("cheat", "Cheat sheet", (st) => new Reveal(st, `<h3>Cheat sheet</h3><table cl
   <tr><td>Per-spot precisions</td><td>--sigma-folder, or sigma columns in a CSV</td></tr>
   <tr><td>Don't know sigma</td><td>lear estimate-sigma IN</td></tr>
   <tr><td>Reproduce the original script</td><td>--method greedy</td></tr>
-  <tr><td>Best single positions, uncertainties, fill gaps</td><td>--method geb</td></tr>
+  <tr><td>Lowest error, LEAR-quality contact maps</td><td>--method hybrid</td></tr>
+  <tr><td>Best single positions, uncertainties, fill gaps</td><td>--method gebm (or geb)</td></tr>
   <tr><td>Use the graphics card</td><td>automatic; check with lear info</td></tr>
   <tr><td>Test on data with a known answer</td><td>lear simulate, then lear evaluate</td></tr>
   <tr><td>How it works, every check</td><td>design document (docs/main.pdf)</td></tr></table>`), [
   ["Here is everything on one page.", (r) => r.to(1)],
   ["Correct with lear correct. Give per-spot precisions when you have them, or let LEAR estimate sigma.", (r) => r.to(3)],
-  ["Use greedy to reproduce old results, and geb for single positions and uncertainties. The graphics card is used automatically.", (r) => r.to(6)],
-  ["Before trusting it on a new kind of data, simulate something similar and check it with lear evaluate. The design document in the repository explains every step and every check. Thanks for watching.", (r) => r.to(8)],
+  ["Use greedy to reproduce old results, hybrid for the lowest error with good contact maps, and gebm for single positions and uncertainties. The graphics card is used automatically.", (r) => r.to(7)],
+  ["Before trusting it on a new kind of data, simulate something similar and check it with lear evaluate. The design document in the repository explains every step and every check. Thanks for watching.", (r) => r.to(9)],
 ], ["Simulate data like yours, correct it, and evaluate it", "Then correct your real data with the same settings"]);
