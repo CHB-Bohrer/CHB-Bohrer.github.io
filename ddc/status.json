@@ -3,7 +3,7 @@
   "tagline": "Removes blinking artifacts from single-molecule localization microscopy, so each fluorophore is counted once and clusters are not invented by blinks.",
   "stage": "Python port, in development",
   "kind": "Research software",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-18",
   "about": [
     "A fluorophore blinks, so it is localized many times. DDC compares the distances between localizations that are close in time with those far apart in time, learns how blinks are distributed, and keeps one localization per molecule. It needs no fluorophore calibration and works on any SMLM data set.",
     "The method was published in Nature Methods in 2021. We are now porting the original MATLAB to Python, running it on the GPU, and wrapping it in DDC Studio, a local browser app. From here we will expand and improve on it."
@@ -45,12 +45,14 @@
     "Python port matches the original MATLAB on reference data, run in Octave.",
     "Recovers known molecule counts on simulated data with ground truth.",
     "Reproduces the published example from the paper's user guide.",
-    "DDC Studio: load .mat or CSV, choose N, run, compare raw, corrected and truth, save .mat or CSV."
+    "DDC Studio: load .mat or CSV, choose N, run, compare raw, corrected and truth, save .mat or CSV.",
+    "Merge linking, now the default, matches the original linking order and runs 2 to 14 times faster.",
+    "Benchmarked against the other current blink corrections (below)."
   ],
   "limits": [
     "Not yet released publicly; the Python code is private while we develop it.",
     "Very large single images (200k localizations and up) are slow; splitting is the practical route for now.",
-    "The suggested N from the Determine N curve can be too small; a larger N is safer."
+    "Molecules with three dark states in dense or clustered samples are still overcounted (up to about 25%)."
   ],
   "gallery": [
     {
@@ -69,5 +71,97 @@
       "caption": "Determine N: pick a frame gap at or beyond where the curve levels off."
     }
   ],
-  "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y"
+  "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y",
+  "comparison": {
+    "title": "How it compares",
+    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states.",
+    "as_of": "2026-12-18",
+    "src": "img/comparison.png",
+    "alt": "Count error and spatial error per method, one point per simulated condition; DDC has the lowest median.",
+    "caption": "Count error: molecules found versus the true number. Spatial error: the largest gap between Ripley's L function of the corrected image and that of a perfect grouping, 10 to 300 nm.",
+    "table": [
+      {
+        "method": "DDC (this work, merge linking)",
+        "source": "Bohrer et al., Nat. Methods 2021",
+        "count_error": "3.2%",
+        "median_count_error": "0.9%",
+        "spatial_error": "10 nm",
+        "highlight": true,
+        "oracle": false
+      },
+      {
+        "method": "LAP-FC, long gaps",
+        "source": "Schodt & Lidke, Front. Bioinform. 2021 (our port, gaps from the data)",
+        "count_error": "9.2%",
+        "median_count_error": "9.6%",
+        "spatial_error": "22 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "MBC",
+        "source": "Jensen et al., Nat. Methods 2022 (authors' R code)",
+        "count_error": "14.7%",
+        "median_count_error": "10.1%",
+        "spatial_error": "25 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "Distance/time thresholds",
+        "source": "Annibale et al., PLoS ONE 2011",
+        "count_error": "23.5%",
+        "median_count_error": "21.5%",
+        "spatial_error": "75 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "BaGoL model",
+        "source": "Fazel et al., Nat. Commun. 2022 (our port)",
+        "count_error": "27.4%",
+        "median_count_error": "26.5%",
+        "spatial_error": "105 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "LAP-FC",
+        "source": "Schodt & Lidke, Front. Bioinform. 2021 (our port, gaps up to 5 frames)",
+        "count_error": "102%",
+        "median_count_error": "85%",
+        "spatial_error": "50 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "ThunderSTORM merge",
+        "source": "Ovesny et al., Bioinformatics 2014 (default 20 nm, 1 frame)",
+        "count_error": "509%",
+        "median_count_error": "483%",
+        "spatial_error": "61 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "No correction",
+        "source": "every localization counted",
+        "count_error": "595%",
+        "median_count_error": "557%",
+        "spatial_error": "63 nm",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "Thresholds tuned on the truth",
+        "source": "upper bound for threshold methods, not usable on real data",
+        "count_error": "1.0%",
+        "median_count_error": "1.2%",
+        "spatial_error": "19 nm",
+        "highlight": false,
+        "oracle": true
+      }
+    ],
+    "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach."
+  }
 }
