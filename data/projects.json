@@ -1,5 +1,5 @@
 {
-  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code.",
+  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code. New public repos with a status.json at their root are added here automatically once a day (.github/workflows/sync-projects.yml); existing entries are never changed, and a repo stays off the site if its entry has listed false or its status.json has \"site\": false.",
   "groups": [
     {
       "id": "research",
