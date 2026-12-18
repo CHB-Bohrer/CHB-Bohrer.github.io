@@ -79,7 +79,7 @@ SC("formats", "Your own data", (st) => new Reveal(st, `<h3>Getting your data in<
   <div class="card2"><h4>Folders, like the original script</h4><p><code>lear correct X/ Y/ Z/ --sigma 60 60 120 -o cX cY cZ</code><br>One folder per dimension, files <code>1.npy</code> … <code>N.npy</code>, each a vector over loci.</p></div>
   <div class="card2"><h4>One table</h4><p><code>lear correct traces.csv -o corrected.csv</code><br>One row per localization: <code>trace, locus, x, y, z</code>, optionally <code>sigma_x, sigma_y, sigma_z</code> (or one <code>sigma</code> column).</p></div>
   <div class="card2"><h4>From Python</h4><p><code>tr = lear.load_table("traces.csv")</code><br><code>res = lear.correct(tr, sigma=tr.sigma)</code><br><code>lear.to_table(res.corrected, "corrected.csv")</code></p></div>
-  <div class="card2"><h4>Choosing the method</h4><p><code>--method sign</code> (default), <code>greedy</code> (the original search), <code>geb</code> (Bayesian), and <code>--device cuda</code> to insist on a GPU.</p></div></div>`), [
+  <div class="card2"><h4>Choosing the method</h4><p><code>--method sign</code> (default), <code>hybrid</code> (lowest error with correct distance spreads), <code>gebc</code> (Bayes, spread restored), <code>greedy</code> (the original search), <code>gebm</code> (best single positions), and <code>--device cuda</code> to insist on a GPU.</p></div></div>`), [
   ["To use your own data you have three options.", (r) => r.to(0)],
   ["Keep the original layout, one folder per dimension. Give one sigma, or one per dimension; z is usually worse than x and y.", (r) => r.to(1)],
   ["Or use a single table with one row per localization. If it has sigma columns, LEAR uses the uncertainty of every spot.", (r) => r.to(2)],
@@ -98,13 +98,14 @@ SC("search", "Searching for the corrections", (st) => A.search(st), [
   ["It ends in the same kind of place as the original, in about a hundred and fifty steps, each of which a graphics card does in a blink.", (a) => a],
 ]);
 
-SC("bench", "Which optimizer is best?", fig("img/solver_benchmark.png", "Six solvers on the example data (σ = 100 nm)"), [
-  ["We compared six ways to solve the same problem, on the example data where the truth is known.", (f) => f.hl(null)],
-  ["Left is the mean error per position. The original script reached sixty one point three nanometres. The vectorized version of the same search, sixty one point four.", (f) => f.hl([0.0, 0.17, 0.42, 0.17], "original and vectorized")],
-  ["Sign descent, the new default, reaches sixty point eight, slightly better, in three and a half seconds on a laptop processor.", (f) => f.hl([0.0, 0.33, 0.42, 0.1], "sign descent")],
-  ["Adam, L B F G S and the joint version are close, but L B F G S lands on a solution with a worse contact map, in the middle panel.", (f) => f.hl([0.42, 0.5, 0.27, 0.1], "L-BFGS: worse contact map")],
-  ["The Gaussian empirical Bayes solver has the lowest error per position. But look at the right panel: its distances spread only three quarters as wide as the truth. We come back to that at the end.", (f) => f.hl([0.69, 0.64, 0.31, 0.12], "distances squeezed")],
-], ["Run each solver: <code>lear correct ... --method greedy</code>, <code>--method sign</code>, <code>--method geb</code>", "Evaluate each one and compare the contact error"]);
+SC("bench", "Which optimizer is best?", fig("img/solver_benchmark.png", "All solvers on the example data (σ = 100 nm)"), [
+  ["We compared every way we have to solve the same problem, on the example data where the truth is known.", (f) => f.hl(null)],
+  ["Left is the mean error per position. The original script reached sixty one point three nanometres. The vectorized version of the same search, sixty one point four.", (f) => f.hl([0.0, 0.138, 0.42, 0.133], "original and vectorized")],
+  ["Sign descent, the default, reaches sixty point eight, slightly better, in a few seconds on a laptop processor.", (f) => f.hl([0.0, 0.272, 0.42, 0.067], "sign descent")],
+  ["Adam, L B F G S and the joint version are close, but L B F G S lands on a solution with a worse contact map, in the middle panel.", (f) => f.hl([0.42, 0.405, 0.28, 0.067], "L-BFGS: worse contact map")],
+  ["The two plain Bayesian solvers have the lowest error per position. But look at the right panel: their distances spread only three quarters as wide as the truth, and their contact maps are worse.", (f) => f.hl([0.70, 0.538, 0.30, 0.133], "distances squeezed")],
+  ["Calibrated G E B rescales the Bayesian corrections until the spread is right again, and the hybrid averages that with sign descent. The hybrid has the lowest error of the methods that keep distances right, sixty nanometres, with a contact map as good as sign descent.", (f) => f.hl([0.0, 0.67, 1.0, 0.133], "spread restored: calibrated GEB, hybrid")],
+], ["Run each solver: <code>lear correct ... --method sign</code>, <code>--method hybrid</code>, <code>--method geb</code>", "Evaluate each one and compare the contact error"]);
 
 SC("beyond", "Beyond gradients", fig("img/new_solvers.png", "Approaches without gradients, on four data sets with a known answer"), [
   ["We also tried approaches that do not walk downhill at all. Here they are on four data sets where the truth is known: the real example, the real example with uneven errors, and two simulations.", (f) => f.hl(null)],
@@ -158,16 +159,17 @@ SC("sigmafig", "How wrong can sigma be?", fig("img/sigma_robustness.png", "A wro
 T.chapter("4 · Checking and choosing");
 SC("recovery", "Recovering a known structure", fig("img/ground_truth_recovery.png", "3-D simulation: two domains, uneven errors, missing spots"), [
   ["The last test: we simulate three dimensional chromatin with two domains, uneven errors and twenty percent missing spots, so we know the right answer.", (f) => f.hl(null)],
-  ["Mean distance against genomic separation: the raw data, in grey, sit far above the truth at short range. After LEAR, the red curve lies on the black one.", (f) => f.hl([0.0, 0.0, 0.33, 1.0], "distance vs separation")],
-  ["The contact maps: the domains are almost invisible in the raw data, and clear again after LEAR.", (f) => f.hl([0.33, 0.0, 0.67, 1.0], "true / raw / LEAR")],
+  ["Mean distance against genomic separation: the raw data, in grey, sit far above the truth at short range. After LEAR, the red curve lies on the black one, and so does the hybrid, in orange. Plain Gaussian E B, in green, sits below: it squeezes distances.", (f) => f.hl([0.0, 0.0, 0.285, 1.0], "distance vs separation")],
+  ["The contact maps: the domains are almost invisible in the raw data, and clear again after LEAR and after the hybrid, whose contact map is the closest to the truth.", (f) => f.hl([0.285, 0.0, 0.715, 1.0], "true / raw / LEAR / hybrid")],
 ]);
 
-SC("spread", "LEAR or Gaussian EB?", (st) => A.spread(st), [
-  ["One choice remains: which kind of correction to use.", (a) => a.step(0)],
+SC("spread", "Bayes, LEAR, or both?", (st) => A.spread(st), [
+  ["One choice remains: which kind of correction to use. Here is how each one changes the distribution of one distance across cells.", (a) => a.step(0)],
   ["Error widens every distance distribution.", (a) => a.step(1)],
   ["LEAR brings the spread back to the true spread, by construction. That is what you want for contact frequencies and distance distributions.", (a) => a.step(2)],
-  ["The Gaussian empirical Bayes solver puts each single position closest to the truth, and reports an uncertainty for each one, and can even fill in missing loci. But it pulls distances in, so contacts are overcounted.", (a) => a.step(3)],
-  ["So: for distances and contact maps, use the default, or the hybrid, which mixes in the Bayesian answer and then restores the spread. For the best single positions, uncertainties, or filling gaps, use geb, or gebm, which allows each cell its own compaction.", (a) => a.step(4)],
+  ["The Gaussian empirical Bayes solver puts each single position closest to the truth, but it is an average, so it pulls distances in and contacts are overcounted.", (a) => a.step(3)],
+  ["Calibrated G E B fixes exactly that. It keeps the Bayesian direction of each correction, which already weighs every spot by its own error, and then scales the corrections, locus by locus, until the distance spread matches LEAR's target. The hybrid averages this with sign descent. Both land on the true spread.", (a) => a.step(4)],
+  ["So: for distances and contact maps, use the hybrid, or sign descent, the default. For the best single positions, uncertainties, or filling gaps, use gebm, which also allows each cell its own compaction.", (a) => a.step(5)],
 ]);
 
 SC("cheat", "Cheat sheet", (st) => new Reveal(st, `<h3>Cheat sheet</h3><table class="q">

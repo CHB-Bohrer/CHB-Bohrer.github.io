@@ -126,6 +126,25 @@
       out.push(two);
     }
 
+    if (s.comparison && s.comparison.src) {
+      var c = s.comparison, csrc = new URL(c.src, statusUrl.href).href;
+      var cs = section(c.title || "How it compares", c.intro, "compare");
+      cs.append(h("figure", { class: "pj-compare-fig" },
+        h("a", { href: csrc, target: "_blank", rel: "noopener" }, h("img", { src: csrc, alt: c.alt || c.title || "", loading: "lazy" })),
+        c.caption ? h("figcaption", { text: c.caption }) : null));
+      if ((c.table || []).length) {
+        cs.append(h("div", { class: "pj-compare-wrap" }, h("table", { class: "pj-compare" },
+          h("thead", null, h("tr", null, ["Method", "Mean count error", "Median", "Spatial error", "Source"].map(function (t) { return h("th", { text: t }); }))),
+          h("tbody", null, c.table.map(function (r) {
+            return h("tr", { class: (r.highlight ? "hl" : "") + (r.oracle ? " oracle" : "") },
+              h("td", { text: r.method }), h("td", { text: r.count_error }), h("td", { text: r.median_count_error }),
+              h("td", { text: r.spatial_error }), h("td", { class: "src", text: r.source }));
+          })))));
+      }
+      if (c.note || c.as_of) cs.append(h("p", { class: "pj-feed-note", text: (c.as_of ? "Updated " + BL.dateLabel(c.as_of) + ". " : "") + (c.note || "") }));
+      out.push(cs);
+    }
+
     if ((s.gallery || []).length) {
       var g = section("A look inside", null, "look");
       g.append(h("ul", { class: "pj-gallery" }, s.gallery.map(function (x) {

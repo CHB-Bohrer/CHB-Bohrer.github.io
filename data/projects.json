@@ -1,5 +1,5 @@
 {
-  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code. New public repos with a status.json at their root are added here automatically once a day (.github/workflows/sync-projects.yml); existing entries are never changed, and a repo stays off the site if its entry has listed false or its status.json has \"site\": false.",
+  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code. Add members: true to a private project to also show a \"Lab members\" link to its repo; only GitHub accounts invited as collaborators can open it, everyone else gets a 404. New public repos with a status.json at their root are added here automatically once a day (.github/workflows/sync-projects.yml); existing entries are never changed, and a repo stays off the site if its entry has listed false or its status.json has \"site\": false.",
   "groups": [
     {
       "id": "research",
@@ -113,12 +113,17 @@
     {
       "slug": "universal-activation-of-expression",
       "repo": "CHB-Bohrer/Universal-activation-of-expression",
+      "private": true,
+      "members": true,
       "group": "research",
       "page": "/Universal-activation-of-expression/",
-      "listed": false,
       "title": "Universal activation of expression",
-      "tagline": "Repository created, nothing posted yet.",
-      "stage": "Placeholder"
+      "tagline": "A new project on how genes are switched on. Work in progress is shared with lab members while it develops.",
+      "stage": "Just started",
+      "tags": [
+        "gene expression",
+        "transcription"
+      ]
     }
   ]
 }

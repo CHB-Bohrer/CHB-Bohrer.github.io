@@ -172,3 +172,13 @@
 .tut-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:.92rem;font-weight:600}
 .tut-links a{color:var(--acc);text-decoration:none}
 .tut-links a:hover{text-decoration:underline}
+.pj-compare-fig{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pj-compare-fig img{display:block;width:100%;height:auto}
+.pj-compare-fig figcaption{padding:10px 14px 12px;font-size:.88rem;line-height:1.45;color:#4F5762;background:#fff}
+.pj-compare-wrap{overflow-x:auto}
+.pj-compare{width:100%;border-collapse:collapse;font-size:.92rem}
+.pj-compare th,.pj-compare td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pj-compare th{font-weight:600;color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.pj-compare td.src{color:var(--mut);font-size:.84rem}
+.pj-compare tr.hl td{font-weight:700;color:var(--acc)}
+.pj-compare tr.oracle td{font-style:italic;color:var(--mut)}
