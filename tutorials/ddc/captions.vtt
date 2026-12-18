@@ -168,32 +168,38 @@ Below it, the blink distance distribution shows how far apart repeated localizat
 00:05:34.302 --> 00:05:39.487
 It should be concentrated at short distances, close to your localization precision.
 
-00:05:41.250 --> 00:05:45.420
+00:05:41.250 --> 00:05:45.659
 How does DDC compare with other ways of correcting blinking?
 
-00:05:45.420 --> 00:05:53.550
+00:05:45.659 --> 00:05:54.256
 We ran it and the other published methods on the same simulated samples, where the true number of molecules is known.
 
-00:05:53.550 --> 00:05:56.608
+00:05:54.256 --> 00:05:57.489
 Each dot is one sample, and lower is better.
 
-00:05:56.608 --> 00:06:09.186
+00:05:57.489 --> 00:06:10.789
 DDC has the smallest counting error on most samples and keeps positions accurate, while fixed distance and time thresholds, Bayesian grouping and frame connection miss or overcount.
 
-00:06:09.186 --> 00:06:16.274
+00:06:10.789 --> 00:06:17.182
+The original DDC linking order is shown too: it is as accurate but about twice as slow.
+
+00:06:17.182 --> 00:06:24.310
+The right panel shows how long each method takes; DDC needs about a minute and a half per sample.
+
+00:06:24.310 --> 00:06:31.805
 This comparison is checked every month for new methods, and the latest version is on the DDC web page.
 
-00:06:18.042 --> 00:06:20.952
+00:06:33.583 --> 00:06:36.493
 Finally, save the corrected localizations.
 
-00:06:20.952 --> 00:06:30.791
+00:06:36.493 --> 00:06:46.332
 Save dot mat writes the same variable names as the MATLAB code, so existing analysis scripts keep working, and Save CSV writes a simple table.
 
-00:06:30.791 --> 00:06:37.096
+00:06:46.332 --> 00:06:52.638
 The same analysis runs without the app from the command line, with ddc run, or from Python.
 
-00:06:37.096 --> 00:06:41.531
+00:06:52.638 --> 00:06:57.072
 For the details of the method, read the paper linked at the top.
 
-00:06:41.531 --> 00:06:42.916
+00:06:57.072 --> 00:06:58.458
 Thanks for watching.
