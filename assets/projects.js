@@ -37,7 +37,9 @@
     var tut = e.tutorial && e.tutorial.href ? { href: BL.safeUrl(e.tutorial.href, location.origin + "/"), label: e.tutorial.label || "Watch the tutorial" } : null;
     if (tut) { wayHref = tut.href; way = tut; }
     /* The card itself (its title, and so a click anywhere on it) leads to the tutorial when there is one. */
-    var href = wayHref || (r.live || e.private ? r.base : ghUrl(e.repo));
+    /* members: true on a private project adds a link to its repo for invited lab members (others get GitHub's 404). */
+    var members = e.private && e.members;
+    var href = wayHref || (r.live ? r.base : (e.private && !members ? r.base : ghUrl(e.repo)));
     var tags = (s.tags || e.tags || []).slice(0, 4);
 
     /* Tutorial first, then status, then code. */
@@ -47,9 +49,13 @@
     /* A private repo would 404 for visitors: link its paper instead of the code, and skip the GitHub lookup. */
     if (e.paper && e.paper.href) links.push(h("a", { href: BL.safeUrl(e.paper.href), target: "_blank", rel: "noopener", text: e.paper.label || "Paper" }));
     if (!e.private) links.push(h("a", { href: ghUrl(e.repo), target: "_blank", rel: "noopener", text: "Code on GitHub" }));
+    if (members) links.push(h("a", { href: ghUrl(e.repo), target: "_blank", rel: "noopener",
+      title: "Private repository. Sign in to GitHub with an account the lab has invited; everyone else sees a 404 page.",
+      text: "\uD83D\uDD12 Lab members: open the repo" }));
 
     var pushed = h("span", { class: "pj-pushed" });
-    var meta = h("div", { class: "pj-meta" }, s.as_of ? h("span", { text: "Status as of " + BL.dateLabel(s.as_of) }) : null, pushed);
+    var meta = h("div", { class: "pj-meta" }, s.as_of ? h("span", { text: "Status as of " + BL.dateLabel(s.as_of) }) : null, pushed,
+      members ? h("span", { text: "Private: invited lab members only" }) : null);
 
     var el = h("article", { class: "pj-card", "data-group": e.group },
       h("div", { class: "pj-top" },
