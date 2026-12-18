@@ -83,6 +83,24 @@
       }
     },
     {
+      "slug": "lear",
+      "repo": "CHB-Bohrer/LEAR",
+      "group": "research",
+      "page": "/LEAR/",
+      "title": "LEAR",
+      "tagline": "Reduces the localization error in chromatin tracing data, using the uncertainty of every localization.",
+      "stage": "Version 1.0",
+      "tags": [
+        "chromatin tracing",
+        "localization error",
+        "GPU"
+      ],
+      "tutorial": {
+        "href": "/tutorials.html#lear",
+        "label": "Open the tutorial"
+      }
+    },
+    {
       "slug": "marchland",
       "repo": "CHB-Bohrer/marchland",
       "group": "side",
