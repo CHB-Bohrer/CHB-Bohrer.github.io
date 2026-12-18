@@ -166,7 +166,7 @@ A.spread = (stage) => {
   const pdf = (x, s) => Math.exp(-0.5 * (x / s) ** 2) / s;  // sy scales the peak to ~300 px
   const cv = new Canvas(stage, (c) => {
     const st = S.s.step(0.016, 4), a = (k) => vis(st - k + 0.5);
-    txt(c, "Two kinds of correction, two different strengths", 640, 56, { size: 30, weight: 700, align: "center" });
+    txt(c, "Bayes, LEAR, and the two combined", 640, 56, { size: 30, weight: 700, align: "center" });
     box(c, 60, 90, 1160, 600, "DISTRIBUTION OF ONE LOCUS-TO-LOCUS DISTANCE OVER TRACES", PAL.teal);
     const x0 = 640, y0 = 640, sx = 2.0, sy = 34000;
     line(c, 120, y0, 1160, y0, PAL.line, 2);
@@ -178,14 +178,16 @@ A.spread = (stage) => {
     curve(120, "#e8edf6", 4, 1);
     curve(150, PAL.grey, 3, a(1));
     curve(121, PAL.red, 3, a(2));
-    curve(103, PAL.green, 3, a(3));
+    curve(103, PAL.green, 3, a(3) * (1 - 0.6 * a(4)));
+    curve(119, PAL.orange || "#e07a5f", 3.5, a(4));
     txt(c, "— truth", 160, 160, { size: 19, color: "#e8edf6" });
     txt(c, "— raw: too wide (error added)", 160, 192, { size: 19, color: "#94a3b8", alpha: a(1) });
     txt(c, "— LEAR: spread matches the truth → contact maps", 160, 224, { size: 19, color: PAL.red, alpha: a(2) });
     txt(c, "— Gaussian EB: each position closest, but too narrow", 160, 256, { size: 19, color: PAL.green, alpha: a(3) });
-    c.globalAlpha = a(4);
-    rrect(c, 790, 140, 410, 120, 12, "#0e2a2a", PAL.teal);
-    txt(c, "distances and contact frequencies → LEAR (sign)\nbest single positions, uncertainties,\nfilling gaps → Gaussian EB", 808, 178, { size: 16, color: PAL.teal, weight: 600 });
+    txt(c, "— calibrated EB / hybrid: Bayes direction, LEAR spread", 160, 288, { size: 19, color: PAL.orange || "#e07a5f", alpha: a(4) });
+    c.globalAlpha = a(5);
+    rrect(c, 800, 140, 400, 130, 12, "#0e2a2a", PAL.teal);
+    txt(c, "distances and contact maps → hybrid\n(or sign, the default)\nbest single positions, uncertainties,\nfilling gaps → gebm", 818, 172, { size: 16, color: PAL.teal, weight: 600 });
     c.globalAlpha = 1;
   });
   return { instant: false, step(k) { S.s.set(k, this.instant); return this; }, destroy() { cv.destroy(); } };
