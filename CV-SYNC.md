@@ -28,7 +28,11 @@ publications and news in step with Christopher's CV. Anyone (or any Claude sessi
      with `src:"cv"` and a unique `key` (for example `pub-<doi>` or `talk-2027-<meeting>`). Group several talks
      from the same period into one entry. Link papers with `pub:"<start of the PUBS title>"`.
    - Skip an item if a hand-written entry already covers it, or if an entry with the same `key` exists.
-   - Use the month (`YYYY-MM`) when the CV gives it, otherwise the year. Keep the tone of the existing entries:
+   - Always give a month (`YYYY-MM`). A year-only date sorts below every dated item of that year, so a new
+     item would land under older news. When the CV gives only a year, look up the meeting or publication
+     date online; for grouped talks use the month of the most recent one. Use the year alone only if the
+     date cannot be found.
+   - Use the month the CV gives, otherwise the one you looked up. Keep the tone of the existing entries:
      one or two plain sentences, no hype.
    - `src:"cv"` entries may be updated (for example a preprint that is now published) but are never deleted
      unless the item was removed from the CV.
