@@ -1,0 +1,7 @@
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.synctex.gz
+cv/*.fls
+cv/*.fdb_latexmk
+cv/CV.pdf

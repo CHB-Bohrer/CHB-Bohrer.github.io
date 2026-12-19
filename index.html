@@ -711,7 +711,7 @@ const TOPICS=[["trace","Chromatin tracing"],["methods","Methods"],["bacteria","B
    Publications on the CV come from PUBS above. Papers in preparation go in CV.inprep.
    To add a Funding section later, add a funding:[...] list in the same format; it appears automatically.
    ===================================================================== */
-const CV_META={updated:"September 2026",pdf:""};
+const CV_META={updated:"December 2026",pdf:""};
 const CV={
   appointments:[
     {when:"Jan 2027 to present",what:"Assistant Professor",where:"Department of Physics, The Ohio State University"},
@@ -742,6 +742,10 @@ const CV={
     {f:"Fursova NA, Bohrer CH, Patange S, Sood V, Chow CC, Misteli T, Larson DR",t:"Stochastic coupling of MYC gene and super-enhancer transcriptional dynamics via a shared enhancer network."}
   ],
   talks:[
+    {when:"2026",what:"Widespread long-range cis coordination and promoter competition shape nascent transcription",where:"Cell Press Symposia: Decoding Cellular Complexity: Single Cell Biology in the Era of AI, Munich, Germany",note:"Short talk"},
+    {when:"2026",what:"Widespread long-range cis coordination and promoter competition shape nascent transcription",where:"DECODE Chromatin Series, MD"},
+    {when:"2026",what:"Widespread long-range cis coordination and promoter competition shape nascent transcription",where:"Single Biomolecules Meeting, Cold Spring Harbor Laboratory, Cold Spring Harbor, NY"},
+    {when:"2026",what:"When Genes Coordinate, and When They Compete: Nascent Transcription in the 3D Genome",where:"Genetics & Epigenetics of Development Affinity Meeting, NICHD, NIH, Bethesda, MD"},
     {when:"2026",what:"When Genes Coordinate, and When They Compete: Nascent Transcription in the 3D Genome",where:"CCR Center of Excellence in Chromosome Biology (CECB) Workshop, NIH, Bethesda, MD"},
     {when:"2026",what:"Dissecting the Relationship Between Genome Organization and Transcription Regulation",where:"Department Colloquium, University of Texas Medical Branch, Galveston, TX"},
     {when:"2026",what:"Dissecting the Relationship Between Genome Organization and Transcription Regulation",where:"Department Colloquium, Carnegie Mellon University, PA"},
@@ -774,7 +778,7 @@ const CV={
     {when:"2016",what:"Logan Qiao, high school student",note:"Now a data science consultant at Ekimetrics"}
   ],
   service:[
-    {when:"Ongoing",what:"Invited reviewer",where:"eLife; Communications Biology; Epigenetics & Chromatin; Nucleic Acids Research; Journal of the Royal Society Interface; Biophysical Journal; PeerRef"},
+    {when:"Ongoing",what:"Invited reviewer",where:"eLife; Molecular Systems Biology; BMC Genomics; Communications Biology; Epigenetics & Chromatin; Nucleic Acids Research; Journal of the Royal Society Interface; Biophysical Journal; PeerRef"},
     {when:"2016 to 2019",what:"Instructor, Fun with Science Summer Camp",where:"Johns Hopkins University",note:"Week-long camp where inner-city Baltimore students work with real scientists"}
   ]
 };
@@ -787,6 +791,8 @@ const CV={
    NEWS: newest appear first. d is "YYYY-MM" or just "YYYY". tag: Lab, Paper, Preprint, Talk, Award, or anything short.
    t title, x one or two sentences, u optional link (ul its label), pub optional: start of a paper title in PUBS to link to it.
    The first five show; the rest sit behind "Show older news".
+   Entries with src:"cv" are added by the every-two-weeks CV sync (see CV-SYNC.md); the sync never edits
+   or removes entries without src:"cv", so anything you add by hand stays exactly as you wrote it.
    ===================================================================== */
 const SOCIAL={
   x:{name:"X (Twitter)",handle:"@cbohrer3141",url:"https://x.com/cbohrer3141",icon:"x-logo"},
@@ -797,6 +803,7 @@ const NEWS=[
   {d:"2026-09",tag:"Preprint",t:"Enhancer-promoter proximity in the fly brain",x:"New preprint: enhancer-promoter proximity predicts transcriptional competence, but not transcriptional output, in the Drosophila brain.",pub:"Enhancer-promoter proximity predicts"},
   {d:"2026-06",tag:"Paper",t:"Cell size and transcription, in Cell Reports",x:"Published: cell size-dependent mRNA transcription drives proteome remodeling.",pub:"Cell size-dependent mRNA transcription"},
   {d:"2026-05",tag:"Preprint",t:"Highly constrained kinetic models for single-cell gene expression",x:"New bioRxiv preprint on kinetic models that let transcription rates be read reliably from single-cell data.",pub:"Highly constrained kinetic models"},
+  {d:"2026",tag:"Talk",t:"Talks on long-range cis coordination and promoter competition",x:"Talks at the Cell Press single-cell biology symposium in Munich, the Single Biomolecules meeting at Cold Spring Harbor Laboratory, the DECODE Chromatin Series and the NICHD Genetics & Epigenetics of Development meeting on how genes coordinate, and compete, across the 3D genome.",src:"cv",key:"talks-2026-cis-coordination"},
   {d:"2026",tag:"Talk",t:"Department colloquia",x:"Invited colloquia at the University of Texas Medical Branch, Carnegie Mellon University and The Ohio State University on the relationship between genome organization and transcription regulation."},
   {d:"2025-12",tag:"Paper",t:"LEAR, a method for sharper multi-loci microscopy, in PLOS Computational Biology",x:"LEAR improves the resolution of multi-loci microscopy data without new experiments and reveals a direct link between enhancer-promoter proximity and transcriptional bursting at the Sox2 locus.",pub:"A methodology to reduce the localization error"}
 ];
