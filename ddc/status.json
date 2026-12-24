@@ -74,20 +74,50 @@
   "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y",
   "comparison": {
     "title": "How it compares",
-    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states. The original DDC linking order is shown beside the current one, and every method's compute time as it is.",
-    "as_of": "2026-12-18",
+    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states. The released DDC links with merge order and scales each pair's blink odds by the local density of other molecules in space and time, with exponents fitted to each image; DDC without the density term, the original linking order and other density variants are shown beside it, with every method's compute time.",
+    "as_of": "2026-12-24",
     "src": "img/comparison.png",
     "alt": "Count error, spatial error and compute time per method, one point per simulated condition; DDC has the lowest median.",
     "caption": "Count error: molecules found versus the true number. Spatial error: the largest gap between Ripley's L function of the corrected image and that of a perfect grouping, 10 to 300 nm. Compute time: seconds for one sample of three images on one CPU core; DDC timed on a desktop PC, the others in a cloud container, so compare orders of magnitude.",
     "table": [
       {
-        "method": "DDC (this work, merge linking)",
+        "method": "DDC + local density",
+        "source": "this work, 2026: blink odds scaled by the local space-time density (best counts)",
+        "count_error": "2.8%",
+        "median_count_error": "1.3%",
+        "spatial_error": "12 nm",
+        "time": "77 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC (this work: merge linking + fitted density)",
+        "source": "Bohrer et al., Nat. Methods 2021; merge linking and space-time density with exponents fitted per image 2026 (the default)",
+        "count_error": "2.9%",
+        "median_count_error": "1.0%",
+        "spatial_error": "10 nm",
+        "time": "108 s",
+        "highlight": true,
+        "oracle": false
+      },
+      {
+        "method": "DDC + two-pass density, fitted",
+        "source": "this work, 2026: two-pass with exponents fitted per image",
+        "count_error": "3.2%",
+        "median_count_error": "1.1%",
+        "spatial_error": "9 nm",
+        "time": "202 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC, merge linking, no density term",
         "source": "Bohrer et al., Nat. Methods 2021; merge linking 2026",
         "count_error": "3.2%",
         "median_count_error": "0.9%",
         "spatial_error": "10 nm",
         "time": "87 s",
-        "highlight": true,
+        "highlight": false,
         "oracle": false
       },
       {
@@ -97,6 +127,16 @@
         "median_count_error": "1.2%",
         "spatial_error": "11 nm",
         "time": "194 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC + two-pass density",
+        "source": "this work, 2026: density from a first DDC run, own blinks excluded",
+        "count_error": "3.5%",
+        "median_count_error": "1.4%",
+        "spatial_error": "12 nm",
+        "time": "189 s",
         "highlight": false,
         "oracle": false
       },
@@ -179,6 +219,79 @@
         "time": "1.3 s",
         "highlight": false,
         "oracle": true
+      }
+    ],
+    "extra_tables": [
+      {
+        "title": "Local and time-varying density",
+        "intro": "Mean count error of DDC with the blink odds of each pair scaled by the local density of other molecules, on the 20 conditions above (uniform activation) and on 13 with activation decaying over the movie (about 60% of molecules in the first quarter).",
+        "columns": [
+          "DDC variant",
+          "Uniform activation",
+          "Decaying activation"
+        ],
+        "rows": [
+          [
+            "fitted exponents, linking only (the default)",
+            "2.7%",
+            "8.0%"
+          ],
+          [
+            "DDC, no density term",
+            "3.1%",
+            "9.1%"
+          ],
+          [
+            "local space-time density (best counts)",
+            "2.6%",
+            "6.8%"
+          ],
+          [
+            "space x time density",
+            "2.8%",
+            "7.2%"
+          ],
+          [
+            "spatial density",
+            "2.7%",
+            "7.7%"
+          ],
+          [
+            "time density",
+            "3.1%",
+            "8.7%"
+          ],
+          [
+            "fitted exponents",
+            "2.8%",
+            "8.5%"
+          ],
+          [
+            "16 density/time strata",
+            "2.7%",
+            "8.2%"
+          ],
+          [
+            "two-pass",
+            "3.4%",
+            "8.9%"
+          ],
+          [
+            "two-pass, iterated",
+            "3.4%",
+            "9.1%"
+          ],
+          [
+            "two-pass, fitted",
+            "3.1%",
+            "8.5%"
+          ],
+          [
+            "two-pass from the true molecules (ceiling)",
+            "3.2%",
+            "8.1%"
+          ]
+        ]
       }
     ],
     "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach."
