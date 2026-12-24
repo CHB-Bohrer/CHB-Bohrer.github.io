@@ -74,7 +74,7 @@
   "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y",
   "comparison": {
     "title": "How it compares",
-    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states. The released DDC links with merge order and scales each pair's blink odds by the local density of other molecules in space and time, with exponents fitted to each image; DDC without the density term, the original linking order and other density variants are shown beside it, with every method's compute time.",
+    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states. The released DDC links with merge order and scales each pair's blink odds by the local density of other molecules in space and time, with exponents fitted to each image; DDC without the density term, the original linking order and other density variants are shown beside it, with every method's compute time. Two methods give only a total count, not positions: PC-PALM's pair-correlation fit, and counting with blinking statistics calibrated on a separate sparse sample of the same dye. The calibration here is ideal (the same simulated photophysics), so that row is the best that approach can do; on real samples its count is off by however much the calibration differs from the sample.",
     "as_of": "2026-12-24",
     "src": "img/comparison.png",
     "alt": "Count error, spatial error and compute time per method, one point per simulated condition; DDC has the lowest median.",
@@ -181,6 +181,16 @@
         "oracle": false
       },
       {
+        "method": "PC-PALM (count only)",
+        "source": "Sengupta et al., Nat. Methods 2011 (our port: pair-correlation fit, random-protein model)",
+        "count_error": "53.1%",
+        "median_count_error": "35.6%",
+        "spatial_error": "no positions",
+        "time": "< 0.1 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
         "method": "LAP-FC",
         "source": "Schodt & Lidke, Front. Bioinform. 2021 (our port, gaps up to 5 frames)",
         "count_error": "102%",
@@ -217,6 +227,16 @@
         "median_count_error": "1.2%",
         "spatial_error": "19 nm",
         "time": "1.3 s",
+        "highlight": false,
+        "oracle": true
+      },
+      {
+        "method": "Calibrated blink counting (count only)",
+        "source": "Lee et al. 2012, Puchner et al. 2013, Rollins et al. 2015, PNAS (our port; needs a calibration sample of the same dye, here an ideal one)",
+        "count_error": "2.5%",
+        "median_count_error": "2.5%",
+        "spatial_error": "no positions",
+        "time": "< 0.1 s",
         "highlight": false,
         "oracle": true
       }
@@ -294,6 +314,6 @@
         ]
       }
     ],
-    "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach."
+    "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach. Not comparable here because they need other data: label-density titration (Baumgart et al., Nat. Methods 2016) and 2-CLASTA (two colours) test for clustering but give no count; qPAINT (Jungmann et al., Nat. Methods 2016) needs DNA-PAINT binding kinetics; 3B analysis (Cox et al., Nat. Methods 2012) and photoswitching fingerprint analysis (Helmerich et al., Nat. Methods 2022) need the raw images or photon arrival times."
   }
 }
