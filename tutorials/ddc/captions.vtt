@@ -183,44 +183,59 @@ Below it, the blink distance distribution shows how far apart repeated localizat
 00:06:14.385 --> 00:06:19.570
 It should be concentrated at short distances, close to your localization precision.
 
-00:06:21.333 --> 00:06:25.653
+00:06:21.333 --> 00:06:25.702
 How does DDC compare with other ways of correcting blinking?
 
-00:06:25.653 --> 00:06:34.076
+00:06:25.702 --> 00:06:34.219
 We ran it and the other published methods on the same simulated samples, where the true number of molecules is known.
 
-00:06:34.076 --> 00:06:37.243
+00:06:34.219 --> 00:06:37.423
 Each dot is one sample, and lower is better.
 
-00:06:37.243 --> 00:06:50.273
+00:06:37.423 --> 00:06:50.600
 DDC has the smallest counting error on most samples and keeps positions accurate, while fixed distance and time thresholds, Bayesian grouping and frame connection miss or overcount.
 
-00:06:50.273 --> 00:06:58.624
+00:06:50.600 --> 00:06:59.045
 DDC is shown with the local density term it now uses by default, beside DDC without it, which counts slightly worse.
 
-00:06:58.624 --> 00:07:04.887
+00:06:59.045 --> 00:07:05.379
 The original DDC linking order is shown too: it is as accurate but about twice as slow.
 
-00:07:04.887 --> 00:07:11.870
+00:07:05.379 --> 00:07:12.441
 The right panel shows how long each method takes; DDC needs about a minute and a half per sample.
 
-00:07:11.870 --> 00:07:31.164
+00:07:12.441 --> 00:07:31.952
 Two methods give only a total count, with no positions: pair correlation PALM, which undercounts, and counting with blinking statistics measured on a separate calibration sample, which is close to DDC when the calibration matches the sample perfectly, as it does here.
 
-00:07:31.164 --> 00:07:38.507
+00:07:31.952 --> 00:07:32.826
+One caution.
+
+00:07:32.826 --> 00:07:40.470
+The authors of the model-based method MBC report that it beats DDC, and on their own simulations it does.
+
+00:07:40.470 --> 00:07:53.211
+Those simulations follow MBC's own blinking model, with heavy blinking and tight clusters of forty proteins, and there DDC overcounts, by more than double in the hardest case.
+
+00:07:53.211 --> 00:07:59.035
+On our samples, whose molecules have more than one kind of dark state, DDC wins.
+
+00:07:59.035 --> 00:08:06.825
+So if your dye blinks many times or your proteins sit in tight clusters, compare DDC with MBC on your data.
+
+00:08:06.825 --> 00:08:14.251
 This comparison is checked every month for new methods, and the latest version is on the DDC web page.
 
-00:07:40.292 --> 00:07:43.202
+00:08:16.042 --> 00:08:18.952
 Finally, save the corrected localizations.
 
-00:07:43.202 --> 00:07:53.041
+00:08:18.952 --> 00:08:28.791
 Save dot mat writes the same variable names as the MATLAB code, so existing analysis scripts keep working, and Save CSV writes a simple table.
 
-00:07:53.041 --> 00:07:59.346
+00:08:28.791 --> 00:08:35.096
 The same analysis runs without the app from the command line, with ddc run, or from Python.
 
-00:07:59.346 --> 00:08:03.781
+00:08:35.096 --> 00:08:39.531
 For the details of the method, read the paper linked at the top.
 
-00:08:03.781 --> 00:08:05.166
+00:08:39.531 --> 00:08:40.916
 Thanks for watching.
