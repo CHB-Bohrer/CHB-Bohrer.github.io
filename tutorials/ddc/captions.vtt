@@ -66,134 +66,176 @@ The original MATLAB code used five thousand, because of memory, but this version
 00:02:16.963 --> 00:02:20.484
 Images smaller than the limit are left as they are.
 
-00:02:22.250 --> 00:02:29.143
+00:02:22.250 --> 00:02:28.776
 The most important parameter is N, the number of frames after which a molecule has stopped blinking.
 
-00:02:29.143 --> 00:02:30.384
+00:02:28.776 --> 00:02:29.951
 Press Determine N.
 
-00:02:30.384 --> 00:02:39.069
-The curve compares the distances between localizations separated by a given number of frames with those in consecutive frames.
+00:02:29.951 --> 00:02:38.827
+The app fits the blinking in your data and suggests an N that covers ninety-nine percent of the blink pairs, and it fills that value in.
 
-00:02:39.069 --> 00:02:42.240
-While blinking still matters, the curve rises.
+00:02:38.827 --> 00:02:41.829
+Here it suggests two hundred and thirty-eight.
 
-00:02:42.240 --> 00:02:48.237
-Once it levels off, localizations that far apart in time come from different molecules.
+00:02:41.829 --> 00:02:43.852
+The curve shows the older rule.
 
-00:02:48.237 --> 00:02:50.581
-Choose N at or beyond the plateau.
+00:02:43.852 --> 00:02:54.425
+It compares the distances between localizations separated by a given number of frames with those in consecutive frames, and it rises while blinking still matters.
 
-00:02:50.581 --> 00:02:54.441
+00:02:54.425 --> 00:03:01.278
+Here it levels off near seventy-one frames, which misses slow dark states, so prefer the suggested value.
+
+00:03:01.278 --> 00:03:04.933
 A somewhat larger N is safer than one that is too small.
 
-00:02:54.441 --> 00:02:56.165
-Here we keep two hundred.
-
-00:02:57.917 --> 00:03:04.036
+00:03:06.708 --> 00:03:12.637
 Resolution is the width, in nanometers, of the bins used for the distance histograms.
 
-00:03:04.036 --> 00:03:09.868
+00:03:12.637 --> 00:03:18.286
 Eighty nanometers works for most data, and the command line tool can suggest one.
 
-00:03:09.868 --> 00:03:15.627
+00:03:18.286 --> 00:03:23.865
 MCMC steps sets how long the search keeps going without finding a better answer.
 
-00:03:15.627 --> 00:03:18.363
+00:03:23.865 --> 00:03:26.516
 One hundred matches the original code.
 
-00:03:18.363 --> 00:03:22.251
+00:03:26.516 --> 00:03:30.282
 Compute on lets you choose the CPU or a graphics card.
 
-00:03:22.251 --> 00:03:29.882
+00:03:30.282 --> 00:03:37.675
 With a GPU, the pairwise statistics and the likelihood run on the card, which helps most for large images.
 
-00:03:29.882 --> 00:03:36.866
+00:03:37.675 --> 00:03:41.441
+Linking order sets which pairs the search tries first.
+
+00:03:41.441 --> 00:03:46.044
+The default, merge, goes from the most probable pair to the least.
+
+00:03:46.044 --> 00:03:50.578
+It is as accurate as the original order and several times faster.
+
+00:03:50.578 --> 00:03:57.343
 Finally, blinks of one molecule can be merged into one position, weighted by their photon counts.
 
-00:03:38.625 --> 00:03:39.613
+00:03:57.343 --> 00:04:03.620
+Local density makes the linking aware of how crowded each region is, in space and in time.
+
+00:04:03.620 --> 00:04:13.663
+The default fits that effect to each image, so clusters and the crowded early frames are linked more carefully, and None gives the original DDC.
+
+00:04:15.417 --> 00:04:16.405
 Press Run DDC.
 
-00:03:39.613 --> 00:03:46.321
+00:04:16.405 --> 00:04:23.112
 First, DDC learns from all images together how far apart the blinks of one molecule tend to be.
 
-00:03:46.321 --> 00:03:59.382
+00:04:23.112 --> 00:04:36.174
 Then, for each image, a Monte Carlo search tries different ways of linking localizations into molecules, and keeps the one whose pairwise distances look most like the true distribution.
 
-00:03:59.382 --> 00:04:03.265
+00:04:36.174 --> 00:04:40.057
 The progress bar and the activity log show where it is.
 
-00:04:05.042 --> 00:04:08.047
+00:04:41.833 --> 00:04:44.777
 When it finishes, the summary shows the result.
 
-00:04:08.047 --> 00:04:16.805
+00:04:44.777 --> 00:04:53.359
 About five thousand localizations became about eight hundred molecules, so more than four out of five localizations were repeated blinks.
 
-00:04:16.805 --> 00:04:25.308
-Because this is simulated data, we can compare with the truth: eight hundred molecules, and the count is off by about half a percent.
+00:04:53.359 --> 00:05:05.385
+Because this is simulated data, we can compare with the truth: seven hundred and ninety-nine molecules found against eight hundred true ones, so the count is off by about a tenth of a percent.
 
-00:04:27.083 --> 00:04:31.435
+00:05:07.167 --> 00:05:11.518
 The image now shows the corrected localizations, one per molecule.
 
-00:04:31.435 --> 00:04:35.127
+00:05:11.518 --> 00:05:15.211
 Switch between Raw, Corrected and Truth to compare them.
 
-00:04:35.127 --> 00:04:40.402
+00:05:15.211 --> 00:05:20.485
 The clumps are gone, and the corrected image matches the true positions closely.
 
-00:04:40.402 --> 00:04:48.907
+00:05:20.485 --> 00:05:28.991
 In your own data there is no truth to show, but the raw and corrected views still tell you how much blinking changed the picture.
 
-00:04:50.667 --> 00:04:53.140
+00:05:30.750 --> 00:05:33.224
 The bar chart lists every image.
 
-00:04:53.140 --> 00:05:01.876
+00:05:33.224 --> 00:05:41.959
 Blue is the raw number of localizations, orange is the number after DDC, and green is the truth when it is known.
 
-00:05:01.876 --> 00:05:05.354
+00:05:41.959 --> 00:05:45.438
 Hover over an image to see the exact numbers.
 
-00:05:05.354 --> 00:05:11.616
+00:05:45.438 --> 00:05:51.699
 Large differences between images can be a sign that one image needs its own look.
 
-00:05:13.375 --> 00:05:18.872
+00:05:53.458 --> 00:05:58.956
 The Monte Carlo trace shows the likelihood of each accepted step for the selected image.
 
-00:05:18.872 --> 00:05:25.994
+00:05:58.956 --> 00:06:06.077
 It should settle down rather than keep climbing; if it is still climbing at the end, increase the number of steps.
 
-00:05:25.994 --> 00:05:34.302
+00:06:06.077 --> 00:06:14.385
 Below it, the blink distance distribution shows how far apart repeated localizations of one molecule were, as learned from your data.
 
-00:05:34.302 --> 00:05:39.487
+00:06:14.385 --> 00:06:19.570
 It should be concentrated at short distances, close to your localization precision.
 
-00:05:41.250 --> 00:05:45.420
+00:06:21.333 --> 00:06:25.702
 How does DDC compare with other ways of correcting blinking?
 
-00:05:45.420 --> 00:05:53.550
+00:06:25.702 --> 00:06:34.219
 We ran it and the other published methods on the same simulated samples, where the true number of molecules is known.
 
-00:05:53.550 --> 00:05:56.608
+00:06:34.219 --> 00:06:37.423
 Each dot is one sample, and lower is better.
 
-00:05:56.608 --> 00:06:09.186
+00:06:37.423 --> 00:06:50.600
 DDC has the smallest counting error on most samples and keeps positions accurate, while fixed distance and time thresholds, Bayesian grouping and frame connection miss or overcount.
 
-00:06:09.186 --> 00:06:16.274
+00:06:50.600 --> 00:06:59.045
+DDC is shown with the local density term it now uses by default, beside DDC without it, which counts slightly worse.
+
+00:06:59.045 --> 00:07:05.379
+The original DDC linking order is shown too: it is as accurate but about twice as slow.
+
+00:07:05.379 --> 00:07:12.441
+The right panel shows how long each method takes; DDC needs about a minute and a half per sample.
+
+00:07:12.441 --> 00:07:31.952
+Two methods give only a total count, with no positions: pair correlation PALM, which undercounts, and counting with blinking statistics measured on a separate calibration sample, which is close to DDC when the calibration matches the sample perfectly, as it does here.
+
+00:07:31.952 --> 00:07:32.826
+One caution.
+
+00:07:32.826 --> 00:07:40.470
+The authors of the model-based method MBC report that it beats DDC, and on their own simulations it does.
+
+00:07:40.470 --> 00:07:53.211
+Those simulations follow MBC's own blinking model, with heavy blinking and tight clusters of forty proteins, and there DDC overcounts, by more than double in the hardest case.
+
+00:07:53.211 --> 00:07:59.035
+On our samples, whose molecules have more than one kind of dark state, DDC wins.
+
+00:07:59.035 --> 00:08:06.825
+So if your dye blinks many times or your proteins sit in tight clusters, compare DDC with MBC on your data.
+
+00:08:06.825 --> 00:08:14.251
 This comparison is checked every month for new methods, and the latest version is on the DDC web page.
 
-00:06:18.042 --> 00:06:20.952
+00:08:16.042 --> 00:08:18.952
 Finally, save the corrected localizations.
 
-00:06:20.952 --> 00:06:30.791
+00:08:18.952 --> 00:08:28.791
 Save dot mat writes the same variable names as the MATLAB code, so existing analysis scripts keep working, and Save CSV writes a simple table.
 
-00:06:30.791 --> 00:06:37.096
+00:08:28.791 --> 00:08:35.096
 The same analysis runs without the app from the command line, with ddc run, or from Python.
 
-00:06:37.096 --> 00:06:41.531
+00:08:35.096 --> 00:08:39.531
 For the details of the method, read the paper linked at the top.
 
-00:06:41.531 --> 00:06:42.916
+00:08:39.531 --> 00:08:40.916
 Thanks for watching.

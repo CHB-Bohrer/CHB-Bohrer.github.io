@@ -74,19 +74,70 @@
   "source_note": "Paper: Bohrer, C. H. et al. A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM. Nature Methods 18, 669–677 (2021). doi:10.1038/s41592-021-01154-y",
   "comparison": {
     "title": "How it compares",
-    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states.",
-    "as_of": "2026-12-18",
+    "intro": "DDC against the other current ways of removing repeated localizations, on 20 simulated PALM conditions with known answers: four blinking models from the literature, random, clustered and filament-like molecules, several precisions and densities. Every method was given the true localization precisions. DDC has the smallest count error on 17 of 20 conditions; the ones it loses have three dark states. The released DDC links with merge order and scales each pair's blink odds by the local density of other molecules in space and time, with exponents fitted to each image; DDC without the density term, the original linking order and other density variants are shown beside it, with every method's compute time. Two methods give only a total count, not positions: PC-PALM's pair-correlation fit, and counting with blinking statistics calibrated on a separate sparse sample of the same dye. The calibration here is ideal (the same simulated photophysics), so that row is the best that approach can do; on real samples its count is off by however much the calibration differs from the sample. The MBC paper reports the opposite ranking for MBC; on its own simulations it is right, as the first table below shows.",
+    "as_of": "2026-12-25",
     "src": "img/comparison.png",
-    "alt": "Count error and spatial error per method, one point per simulated condition; DDC has the lowest median.",
-    "caption": "Count error: molecules found versus the true number. Spatial error: the largest gap between Ripley's L function of the corrected image and that of a perfect grouping, 10 to 300 nm.",
+    "alt": "Count error, spatial error and compute time per method, one point per simulated condition; DDC has the lowest median.",
+    "caption": "Count error: molecules found versus the true number. Spatial error: the largest gap between Ripley's L function of the corrected image and that of a perfect grouping, 10 to 300 nm. Compute time: seconds for one sample of three images on one CPU core; DDC timed on a desktop PC, the others in a cloud container, so compare orders of magnitude.",
     "table": [
       {
-        "method": "DDC (this work, merge linking)",
-        "source": "Bohrer et al., Nat. Methods 2021",
+        "method": "DDC + local density",
+        "source": "this work, 2026: blink odds scaled by the local space-time density (best counts)",
+        "count_error": "2.8%",
+        "median_count_error": "1.3%",
+        "spatial_error": "12 nm",
+        "time": "77 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC (this work: merge linking + fitted density)",
+        "source": "Bohrer et al., Nat. Methods 2021; merge linking and space-time density with exponents fitted per image 2026 (the default)",
+        "count_error": "2.9%",
+        "median_count_error": "1.0%",
+        "spatial_error": "10 nm",
+        "time": "108 s",
+        "highlight": true,
+        "oracle": false
+      },
+      {
+        "method": "DDC + two-pass density, fitted",
+        "source": "this work, 2026: two-pass with exponents fitted per image",
+        "count_error": "3.2%",
+        "median_count_error": "1.1%",
+        "spatial_error": "9 nm",
+        "time": "202 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC, merge linking, no density term",
+        "source": "Bohrer et al., Nat. Methods 2021; merge linking 2026",
         "count_error": "3.2%",
         "median_count_error": "0.9%",
         "spatial_error": "10 nm",
-        "highlight": true,
+        "time": "87 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC, original linking",
+        "source": "Bohrer et al., Nat. Methods 2021 (linking order of the MATLAB code)",
+        "count_error": "3.3%",
+        "median_count_error": "1.2%",
+        "spatial_error": "11 nm",
+        "time": "194 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "DDC + two-pass density",
+        "source": "this work, 2026: density from a first DDC run, own blinks excluded",
+        "count_error": "3.5%",
+        "median_count_error": "1.4%",
+        "spatial_error": "12 nm",
+        "time": "189 s",
+        "highlight": false,
         "oracle": false
       },
       {
@@ -95,6 +146,7 @@
         "count_error": "9.2%",
         "median_count_error": "9.6%",
         "spatial_error": "22 nm",
+        "time": "2.1 s",
         "highlight": false,
         "oracle": false
       },
@@ -104,6 +156,7 @@
         "count_error": "14.7%",
         "median_count_error": "10.1%",
         "spatial_error": "25 nm",
+        "time": "271 s",
         "highlight": false,
         "oracle": false
       },
@@ -113,6 +166,7 @@
         "count_error": "23.5%",
         "median_count_error": "21.5%",
         "spatial_error": "75 nm",
+        "time": "0.2 s",
         "highlight": false,
         "oracle": false
       },
@@ -122,6 +176,17 @@
         "count_error": "27.4%",
         "median_count_error": "26.5%",
         "spatial_error": "105 nm",
+        "time": "19 s",
+        "highlight": false,
+        "oracle": false
+      },
+      {
+        "method": "PC-PALM (count only)",
+        "source": "Sengupta et al., Nat. Methods 2011 (our port: pair-correlation fit, random-protein model)",
+        "count_error": "53.1%",
+        "median_count_error": "35.6%",
+        "spatial_error": "no positions",
+        "time": "< 0.1 s",
         "highlight": false,
         "oracle": false
       },
@@ -131,6 +196,7 @@
         "count_error": "102%",
         "median_count_error": "85%",
         "spatial_error": "50 nm",
+        "time": "2.6 s",
         "highlight": false,
         "oracle": false
       },
@@ -140,6 +206,7 @@
         "count_error": "509%",
         "median_count_error": "483%",
         "spatial_error": "61 nm",
+        "time": "< 0.1 s",
         "highlight": false,
         "oracle": false
       },
@@ -149,6 +216,7 @@
         "count_error": "595%",
         "median_count_error": "557%",
         "spatial_error": "63 nm",
+        "time": "< 0.1 s",
         "highlight": false,
         "oracle": false
       },
@@ -158,10 +226,155 @@
         "count_error": "1.0%",
         "median_count_error": "1.2%",
         "spatial_error": "19 nm",
+        "time": "1.3 s",
+        "highlight": false,
+        "oracle": true
+      },
+      {
+        "method": "Calibrated blink counting (count only)",
+        "source": "Lee et al. 2012, Puchner et al. 2013, Rollins et al. 2015, PNAS (our port; needs a calibration sample of the same dye, here an ideal one)",
+        "count_error": "2.5%",
+        "median_count_error": "2.5%",
+        "spatial_error": "no positions",
+        "time": "< 0.1 s",
         "highlight": false,
         "oracle": true
       }
     ],
-    "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach."
+    "extra_tables": [
+      {
+        "title": "The MBC paper's own test",
+        "intro": "Jensen et al. (Nat. Methods 2022) compared their MBC with DDC and report the opposite of the table above: MBC better, and DDC at least doubling the count in heavy clusters with heavy blinking. We repeated their test on their terms: their simulator, their blinking rates, 30 regions per condition, their metrics (count error, and the Wasserstein distance between corrected and true positions). On their simulations they are right. DDC matches MBC under light blinking, overcounts by 3 to 13% under heavy blinking, and more than doubles the count in heavy clusters with heavy blinking, where MBC stays within a few percent. Their simulations follow MBC's own one-dark-state model exactly, and a 30 nm cluster of 40 proteins makes different proteins look like blinks of one. Our samples include molecules with two and three dark states, which MBC's model cannot describe, and there DDC still wins on their metrics too (mean count error 2.7% against 14.5%, Wasserstein distance 35 against 54 nm). Each cell: count error / Wasserstein distance.",
+        "columns": [
+          "Their condition",
+          "MBC",
+          "DDC (released)",
+          "DDC, original linking"
+        ],
+        "rows": [
+          [
+            "grid, light blinking",
+            "+0.2% / 36 nm",
+            "+1.3% / 36 nm",
+            "+0.8% / 36 nm"
+          ],
+          [
+            "random, light blinking",
+            "-1.1% / 39 nm",
+            "+0.1% / 40 nm",
+            "-1.1% / 38 nm"
+          ],
+          [
+            "light clusters, light blinking",
+            "+1.7% / 45 nm",
+            "-1.9% / 40 nm",
+            "-2.6% / 40 nm"
+          ],
+          [
+            "heavy clusters, light blinking",
+            "+3.5% / 58 nm",
+            "+19.3% / 66 nm",
+            "+27.6% / 65 nm"
+          ],
+          [
+            "grid, heavy blinking",
+            "+1.7% / 36 nm",
+            "+11.6% / 46 nm",
+            "+8.3% / 44 nm"
+          ],
+          [
+            "random, heavy blinking",
+            "+1.4% / 42 nm",
+            "+10.2% / 52 nm",
+            "+2.7% / 43 nm"
+          ],
+          [
+            "light clusters, heavy blinking",
+            "+1.0% / 48 nm",
+            "+13.0% / 55 nm",
+            "+5.7% / 49 nm"
+          ],
+          [
+            "heavy clusters, heavy blinking",
+            "+2.1% / 66 nm",
+            "+126.1% / 84 nm",
+            "+131.3% / 86 nm"
+          ]
+        ],
+        "highlight_first": false
+      },
+      {
+        "title": "Local and time-varying density",
+        "intro": "Mean count error of DDC with the blink odds of each pair scaled by the local density of other molecules, on the 20 conditions above (uniform activation) and on 13 with activation decaying over the movie (about 60% of molecules in the first quarter).",
+        "columns": [
+          "DDC variant",
+          "Uniform activation",
+          "Decaying activation"
+        ],
+        "rows": [
+          [
+            "fitted exponents, linking only (the default)",
+            "2.7%",
+            "8.0%"
+          ],
+          [
+            "DDC, no density term",
+            "3.1%",
+            "9.1%"
+          ],
+          [
+            "local space-time density (best counts)",
+            "2.6%",
+            "6.8%"
+          ],
+          [
+            "space x time density",
+            "2.8%",
+            "7.2%"
+          ],
+          [
+            "spatial density",
+            "2.7%",
+            "7.7%"
+          ],
+          [
+            "time density",
+            "3.1%",
+            "8.7%"
+          ],
+          [
+            "fitted exponents",
+            "2.8%",
+            "8.5%"
+          ],
+          [
+            "16 density/time strata",
+            "2.7%",
+            "8.2%"
+          ],
+          [
+            "two-pass",
+            "3.4%",
+            "8.9%"
+          ],
+          [
+            "two-pass, iterated",
+            "3.4%",
+            "9.1%"
+          ],
+          [
+            "two-pass, fitted",
+            "3.1%",
+            "8.5%"
+          ],
+          [
+            "two-pass from the true molecules (ceiling)",
+            "3.2%",
+            "8.1%"
+          ]
+        ]
+      }
+    ],
+    "note": "We check every month for newly published methods and add those we can run. Ports are ours where noted; the dSTORM case is left out because DDC assumes molecules that bleach. Not comparable here because they need other data: label-density titration (Baumgart et al., Nat. Methods 2016) and 2-CLASTA (two colours) test for clustering but give no count; qPAINT (Jungmann et al., Nat. Methods 2016) needs DNA-PAINT binding kinetics; 3B analysis (Cox et al., Nat. Methods 2012) and photoswitching fingerprint analysis (Helmerich et al., Nat. Methods 2022) need the raw images or photon arrival times."
   }
 }

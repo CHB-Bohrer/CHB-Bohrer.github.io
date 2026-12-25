@@ -1,0 +1,10 @@
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.synctex.gz
+cv/*.fls
+cv/*.fdb_latexmk
+cv/CV.pdf
+
+# working copies made while recording tour narration (tools/tour_audio/make_tour_clips.py)
+tutorials/*/audio/_wav/

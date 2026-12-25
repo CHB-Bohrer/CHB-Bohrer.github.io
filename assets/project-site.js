@@ -134,13 +134,22 @@
         c.caption ? h("figcaption", { text: c.caption }) : null));
       if ((c.table || []).length) {
         cs.append(h("div", { class: "pj-compare-wrap" }, h("table", { class: "pj-compare" },
-          h("thead", null, h("tr", null, ["Method", "Mean count error", "Median", "Spatial error", "Source"].map(function (t) { return h("th", { text: t }); }))),
+          h("thead", null, h("tr", null, ["Method", "Mean count error", "Median", "Spatial error", "Compute time", "Source"].map(function (t) { return h("th", { text: t }); }))),
           h("tbody", null, c.table.map(function (r) {
             return h("tr", { class: (r.highlight ? "hl" : "") + (r.oracle ? " oracle" : "") },
               h("td", { text: r.method }), h("td", { text: r.count_error }), h("td", { text: r.median_count_error }),
-              h("td", { text: r.spatial_error }), h("td", { class: "src", text: r.source }));
+              h("td", { text: r.spatial_error }), h("td", { text: r.time || "--" }), h("td", { class: "src", text: r.source }));
           })))));
       }
+      (c.extra_tables || []).forEach(function (t) {
+        if (t.title) cs.append(h("h3", { text: t.title }));
+        if (t.intro) cs.append(h("p", { text: t.intro }));
+        cs.append(h("div", { class: "pj-compare-wrap" }, h("table", { class: "pj-compare" },
+          h("thead", null, h("tr", null, (t.columns || []).map(function (x) { return h("th", { text: x }); }))),
+          h("tbody", null, (t.rows || []).map(function (r, i) {
+            return h("tr", { class: (i === 0 && t.highlight_first !== false) ? "hl" : "" }, r.map(function (x) { return h("td", { text: x }); }));
+          })))));
+      });
       if (c.note || c.as_of) cs.append(h("p", { class: "pj-feed-note", text: (c.as_of ? "Updated " + BL.dateLabel(c.as_of) + ". " : "") + (c.note || "") }));
       out.push(cs);
     }
