@@ -89,7 +89,7 @@ def new_entry(repo, s):
 def sync(cfg, repos, read_status=read_status):
     """Return the names of the repos added to cfg (changed in place)."""
     projects = cfg.setdefault("projects", [])
-    known = {p.get("repo", "").lower() for p in projects}
+    known = {(p.get("repo") or "").lower() for p in projects}
     added = []
     for repo in sorted(repos, key=lambda r: r.get("created_at") or ""):
         full = repo["full_name"]
