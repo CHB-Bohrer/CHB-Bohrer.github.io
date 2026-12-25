@@ -11,6 +11,8 @@
   function ghUrl(repo) { return "https://github.com/" + repo; }
 
   function resolve(entry) {
+    /* A card without a repo or page is title and tagline only: nothing to look up, nothing to link. */
+    if (!entry.repo) return Promise.resolve({ entry: entry, status: null, base: null, live: false });
     var base = entry.page.replace(/\/?$/, "/");
     var sub = base.replace(/^\/[^/]+\//, "");   // "/marchland/about/" -> "about/": where status.json sits inside the repo
     var raw = "https://raw.githubusercontent.com/" + entry.repo + "/main/" + sub + "status.json";
@@ -38,8 +40,8 @@
     if (tut) { wayHref = tut.href; way = tut; }
     /* The card itself (its title, and so a click anywhere on it) leads to the tutorial when there is one. */
     /* members: true on a private project adds a link to its repo for invited lab members (others get GitHub's 404). */
-    var members = e.private && e.members;
-    var href = wayHref || (r.live ? r.base : (e.private && !members ? r.base : ghUrl(e.repo)));
+    var members = e.private && e.members && e.repo;
+    var href = wayHref || (!e.repo ? null : r.live ? r.base : (e.private && !members ? r.base : ghUrl(e.repo)));
     var tags = (s.tags || e.tags || []).slice(0, 4);
 
     /* Tutorial first, then status, then code. */
@@ -60,7 +62,7 @@
     var el = h("article", { class: "pj-card", "data-group": e.group },
       h("div", { class: "pj-top" },
         h("span", { class: "pj-stage", text: s.stage || e.stage || "Project" })),
-      h("h3", null, h("a", { href: href }, title)),
+      h("h3", null, href ? h("a", { href: href }, title) : title),
       h("p", { class: "pj-tagline", text: tagline }),
       nodes.length ? BL.strip(nodes) : null,
       nodes.length ? BL.counts(nodes, labels) : null,

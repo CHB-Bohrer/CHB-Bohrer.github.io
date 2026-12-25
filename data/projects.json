@@ -1,5 +1,5 @@
 {
-  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code. Add members: true to a private project to also show a \"Lab members\" link to its repo; only GitHub accounts invited as collaborators can open it, everyone else gets a 404.",
+  "note": "Which projects the Fun Code page shows, and in what order. Each project's details live in its own status.json, in its own repo. Set listed to false to hide one. A project's tutorial entry is where its card leads; the tutorials themselves are on tutorials.html, with their files in /tutorials/. Set private to true when the repo is private: the card then links the paper (if given) instead of the code. Add members: true to a private project to also show a \"Lab members\" link to its repo; only GitHub accounts invited as collaborators can open it, everyone else gets a 404. A private project with no repo or page shows its title and tagline only, with no links.",
   "groups": [
     {
       "id": "research",
@@ -124,6 +124,13 @@
         "gene expression",
         "transcription"
       ]
+    },
+    {
+      "slug": "chromatin-tracing-analysis",
+      "private": true,
+      "group": "research",
+      "title": "Chromatin tracing analysis",
+      "tagline": "Work in progress, shared with lab members."
     }
   ]
 }
