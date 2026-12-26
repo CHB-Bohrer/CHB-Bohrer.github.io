@@ -1,0 +1,74 @@
+{
+  "title": "Chromatin tracing analysis",
+  "tagline": "A new project on analyzing chromatin tracing data. Work in progress is shared with lab members while it develops.",
+  "stage": "In development",
+  "kind": "Research software",
+  "as_of": "2026-12-25",
+  "tags": [
+    "chromatin tracing",
+    "data analysis"
+  ],
+  "about": [
+    "This project is unpublished, so this page shows only how far along it is. Details are shared with lab members."
+  ],
+  "board": {
+    "title": "Where it stands",
+    "phases": [
+      {
+        "title": "Build",
+        "nodes": [
+          {
+            "name": "First working version",
+            "state": "built",
+            "note": "The code runs from start to finish."
+          },
+          {
+            "name": "Automated checks",
+            "state": "built",
+            "note": "Tests run every time the code changes."
+          },
+          {
+            "name": "Written documentation",
+            "state": "built",
+            "note": "Kept up to date alongside the code."
+          }
+        ]
+      },
+      {
+        "title": "Test",
+        "nodes": [
+          {
+            "name": "Testing on existing data",
+            "state": "built",
+            "note": "A first round is done."
+          },
+          {
+            "name": "Choosing default settings",
+            "state": "partial",
+            "note": "Under review."
+          },
+          {
+            "name": "Testing on more data",
+            "state": "planned",
+            "note": "The next round of tests."
+          }
+        ]
+      },
+      {
+        "title": "Share",
+        "nodes": [
+          {
+            "name": "Summary for lab members",
+            "state": "built",
+            "note": "Available to invited lab members."
+          },
+          {
+            "name": "Choosing a software license",
+            "state": "planned",
+            "note": "To be decided."
+          }
+        ]
+      }
+    ]
+  }
+}

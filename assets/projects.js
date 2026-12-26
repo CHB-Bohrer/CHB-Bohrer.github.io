@@ -11,14 +11,15 @@
   function ghUrl(repo) { return "https://github.com/" + repo; }
 
   function resolve(entry) {
-    /* A card without a repo or page is title and tagline only: nothing to look up, nothing to link. */
-    if (!entry.repo) return Promise.resolve({ entry: entry, status: null, base: null, live: false });
+    /* A card without a page has nothing to look up and nothing to link. */
+    if (!entry.page) return Promise.resolve({ entry: entry, status: null, base: null, live: false });
     var base = entry.page.replace(/\/?$/, "/");
     var sub = base.replace(/^\/[^/]+\//, "");   // "/marchland/about/" -> "about/": where status.json sits inside the repo
     var raw = "https://raw.githubusercontent.com/" + entry.repo + "/main/" + sub + "status.json";
     return BL.getJSON(base + "status.json")
       .then(function (s) { return { entry: entry, status: s, base: base, live: true }; })
       .catch(function () {
+        if (!entry.repo) throw new Error("no repo listed");
         /* page not published: the repo's own status.json still tells us where the project stands */
         return fetch(raw).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(function (s) { return { entry: entry, status: s, base: base, live: false }; });
@@ -41,13 +42,14 @@
     /* The card itself (its title, and so a click anywhere on it) leads to the tutorial when there is one. */
     /* members: true on a private project adds a link to its repo for invited lab members (others get GitHub's 404). */
     var members = e.private && e.members && e.repo;
-    var href = wayHref || (!e.repo ? null : r.live ? r.base : (e.private && !members ? r.base : ghUrl(e.repo)));
+    var href = wayHref || (r.live ? r.base : !e.repo ? null : (e.private && !members ? r.base : ghUrl(e.repo)));
     var tags = (s.tags || e.tags || []).slice(0, 4);
 
     /* Tutorial first, then status, then code. */
     var links = [];
     if (wayHref) links.push(h("a", { class: "pj-go", href: wayHref, text: (way.label || "Open the tutorial") + " \u2192" }));
-    if (r.live) links.push(h("a", { href: r.base, text: "Project status" }));
+    if (r.live) links.push(e.repo || wayHref ? h("a", { href: r.base, text: "Project status" })
+      : h("a", { class: "pj-go", href: r.base, text: "Project status \u2192" }));   // the only way in, so it gets the button
     /* A private repo would 404 for visitors: link its paper instead of the code, and skip the GitHub lookup. */
     if (e.paper && e.paper.href) links.push(h("a", { href: BL.safeUrl(e.paper.href), target: "_blank", rel: "noopener", text: e.paper.label || "Paper" }));
     if (!e.private) links.push(h("a", { href: ghUrl(e.repo), target: "_blank", rel: "noopener", text: "Code on GitHub" }));
