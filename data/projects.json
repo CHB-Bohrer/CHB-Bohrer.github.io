@@ -130,7 +130,12 @@
       "private": true,
       "group": "research",
       "title": "Chromatin tracing analysis",
-      "tagline": "Work in progress, shared with lab members."
+      "tagline": "A new project on analyzing chromatin tracing data. Work in progress is shared with lab members while it develops.",
+      "stage": "In development",
+      "tags": [
+        "chromatin tracing",
+        "data analysis"
+      ]
     }
   ]
 }
