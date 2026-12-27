@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trace filters compared | The Bohrer Lab</title>
+<meta name="description" content="Four ways to remove bad localizations from chromatin tracing data, compared on the same public data sets, with and without known errors.">
+<link rel="canonical" href="https://chb-bohrer.github.io/chromatin-tracing-analysis/comparison/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trace filters compared | The Bohrer Lab">
+<meta property="og:description" content="Four ways to remove bad localizations from chromatin tracing data, compared on the same public data sets, with and without known errors.">
+<meta property="og:url" content="https://chb-bohrer.github.io/chromatin-tracing-analysis/comparison/">
+<meta property="og:image" content="https://chb-bohrer.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11151A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2306080B'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%23E6E9EE' stroke-width='1.6'/%3E%3Cpath d='M10.5 18.6c1.6-4 4.2-.9 5.6-3.6s-1.2-4.7 1.7-5.4 4.1 3.1 2.3 5.2' fill='none' stroke='%23E6E9EE' stroke-width='1.4' stroke-linecap='round' opacity='.65'/%3E%3Ccircle cx='17.6' cy='20' r='2.6' fill='%23FF4A62'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/components.css">
+  <script data-goatcounter="https://chb-bohrer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<script src="/assets/chrome.js"></script>
+<main id="main" class="pg cmp">
+  <p class="pg-eyebrow">Chromatin tracing analysis</p>
+  <h1>Which filter cleans up chromatin traces best?</h1>
+  <p class="pg-lede">In chromatin tracing, some spots are not where the DNA is: stray signal, or a jump to another strand. We ran four filters on the same public data, with and without known errors, and measured the traces each time.</p>
+  <div id="answer" class="cmp-answer"></div>
+
+  <section class="pg-section" aria-labelledby="h-how">
+    <h2 id="h-how">How the test works</h2>
+    <ol class="cmp-steps">
+      <li><b>Take real traces</b><span>Up to 1,000 published traces per data set, drawn three times.</span></li>
+      <li><b>Plant known errors</b><span>About 1 spot in 20 is moved to a wrong place, so we know which ones are bad.</span></li>
+      <li><b>Run each filter twice</b><span>Once on the traces with planted errors and once on the traces as published.</span></li>
+      <li><b>Compare the two results</b><span>A filter that works gives the same answer both times. What differs is the error it left behind.</span></li>
+    </ol>
+    <dl id="methods" class="cmp-methods"></dl>
+  </section>
+
+  <section class="pg-section" aria-labelledby="h-all">
+    <h2 id="h-all">All data sets at a glance</h2>
+    <p class="sub">Choose the kind of error and how strict the filters are. The charts here and the trace measurements below follow these two choices.</p>
+    <div class="cmp-bar" id="controls"></div>
+    <div class="cmp-tabs" id="metric" role="group" aria-label="Measure"></div>
+    <figure class="cmp-card"><figcaption id="cap-all"></figcaption><div id="all" class="cmp-four"></div></figure>
+  </section>
+
+  <section class="pg-section" aria-labelledby="h-one">
+    <h2 id="h-one">One data set up close</h2>
+    <p class="sub">The usual trace measurements, for the data set you pick.</p>
+    <div class="cmp-bar"><label class="cmp-pick">Data set <select id="set"></select></label><p id="about" class="cmp-about"></p></div>
+    <figure class="cmp-card"><figcaption id="cap-num"></figcaption><div id="numbers" class="cmp-nums"></div></figure>
+    <figure class="cmp-card"><figcaption id="cap-map"></figcaption><div id="maps" class="cmp-maps"></div><div id="mapkey"></div></figure>
+    <figure class="cmp-card"><figcaption id="cap-curve"></figcaption><div id="curves" class="cmp-four"></div></figure>
+    <figure class="cmp-card"><figcaption id="cap-trace"></figcaption><div id="traces" class="cmp-maps"></div><div id="tracekey" class="cmp-key"></div></figure>
+  </section>
+
+  <section class="pg-section" aria-labelledby="h-real">
+    <h2 id="h-real">Real errors, not planted ones</h2>
+    <p class="sub">Some loci were imaged twice. Where the two images land more than 500 nm apart, at least one is wrong. Each filter is set to flag the same share of pairs that agree, and we count how many of the wrong pairs it catches.</p>
+    <div class="cmp-tabs" id="cost" role="group" aria-label="Agreeing pairs flagged"></div>
+    <figure class="cmp-card"><figcaption id="cap-real"></figcaption><div id="real" class="cmp-four"></div></figure>
+  </section>
+
+  <section class="pg-section" aria-labelledby="h-limits">
+    <h2 id="h-limits">What to keep in mind</h2>
+    <ul class="cmp-list">
+      <li><b>Planted errors are a model.</b> They are placed by a rule, and real errors may look different. The section on real errors is the check on that.</li>
+      <li><b>Published traces have errors of their own.</b> Their authors already filtered them, but not perfectly. That is why each filter is compared with its own result, and why a filter can also change traces that had nothing planted.</li>
+      <li><b>The aligner gets a head start.</b> Its settings were picked on each data set to give its best result. The other filters use one setting everywhere.</li>
+      <li><b>The joint filter is ours.</b> It was tuned on IMR90 28-30 Mb, and its background model was changed after a first look at the fly data. The aligner and the quality score are our own rewrites from the papers, not the authors' programs.</li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="h-data">
+    <h2 id="h-data">Data and numbers</h2>
+    <details class="cmp-details"><summary>Data sets and sources</summary><div class="cmp-scroll" id="sources"></div></details>
+    <details class="cmp-details"><summary>Every number for the current choices</summary><div class="cmp-scroll" id="table"></div></details>
+    <p class="sub" style="margin-top:18px"><a id="download" href="data.json" download>Download all results (JSON)</a></p>
+  </section>
+</main>
+<div id="tip" class="cmp-tip" role="status" hidden></div>
+<script src="compare.js" data-src="data.json" defer></script>
+</body>
+</html>

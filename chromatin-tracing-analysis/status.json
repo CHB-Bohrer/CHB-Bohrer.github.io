@@ -3,13 +3,20 @@
   "tagline": "A new project on analyzing chromatin tracing data. Work in progress is shared with lab members while it develops.",
   "stage": "In development",
   "kind": "Research software",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-27",
   "tags": [
     "chromatin tracing",
     "data analysis"
   ],
+  "links": [
+    {
+      "label": "See the filters compared",
+      "href": "/chromatin-tracing-analysis/comparison/",
+      "primary": true
+    }
+  ],
   "about": [
-    "This project is unpublished, so this page shows only how far along it is. Details are shared with lab members."
+    "We are testing ways to remove bad localizations from chromatin tracing data. The comparison of four filters on public data sets is open to everyone. The work is unpublished and still changing, and other details are shared with lab members."
   ],
   "board": {
     "title": "Where it stands",
@@ -49,8 +56,8 @@
           },
           {
             "name": "Testing on more data",
-            "state": "planned",
-            "note": "The next round of tests."
+            "state": "built",
+            "note": "Twelve public data sets and one simulation, compared on the page above."
           }
         ]
       },
