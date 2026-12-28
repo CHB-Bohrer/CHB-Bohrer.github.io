@@ -1,17 +1,17 @@
 {
-  "title": "Chromatin tracing analysis",
-  "tagline": "A new project on analyzing chromatin tracing data. Work in progress is shared with lab members while it develops.",
+  "title": "Chromatin trace filtering",
+  "tagline": "A new project on filtering chromatin tracing data. Work in progress is shared with lab members while it develops.",
   "stage": "In development",
   "kind": "Research software",
   "as_of": "2026-12-27",
   "tags": [
     "chromatin tracing",
-    "data analysis"
+    "data filtering"
   ],
   "links": [
     {
       "label": "See the filters compared",
-      "href": "/chromatin-tracing-analysis/comparison/",
+      "href": "/chromatin-trace-filtering/comparison/",
       "primary": true
     }
   ],
