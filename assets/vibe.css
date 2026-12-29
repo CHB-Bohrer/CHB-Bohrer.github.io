@@ -102,6 +102,9 @@ main{counter-reset:sec}
 .nitem h3{transition:color .2s}
 @media (hover:hover) and (min-width:621px){.nitem:hover{padding-left:18px}.nitem:hover::before{transform:scaleY(1)}.nitem:hover h3{color:var(--acc)}}
 .follow{background:color-mix(in srgb,var(--b1) 55%,transparent)}
+/* the shared panel rule above sets position:relative; keep this one sticky, and in place on phones */
+.follow{position:sticky;top:88px}
+@media (max-width:920px){.follow{position:relative;top:0}}
 
 /* ---------- publications: big outlined years, rows that light up ---------- */
 @media (min-width:621px){

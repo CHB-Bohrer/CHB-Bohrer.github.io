@@ -69,7 +69,19 @@
   }
 
   /* ---------- the home page's random-fact box ---------- */
-  function mountFactBox(box, textEl, btn) {
+  function mountFactBox(box, textEl, btn, more) {
+    /* long entries are cut to a few lines; "more" opens the rest */
+    function open() { textEl.classList.remove("cut"); if (more) more.hidden = true; }
+    function cut() {
+      if (!more) return;
+      textEl.classList.add("cut");
+      more.hidden = textEl.scrollHeight <= textEl.clientHeight + 4;
+      if (more.hidden) textEl.classList.remove("cut");
+    }
+    if (more) {
+      more.addEventListener("click", open);
+      textEl.addEventListener("focusin", open);
+    }
     load().then(function (list) {
       if (!list.length) { box.hidden = true; return; }
       box.hidden = false;
@@ -81,6 +93,7 @@
         var e = list[i];
         textEl.replaceChildren(inline(e.text));
         if (e.date) textEl.append(BL.h("span", { class: "ln-src", text: "Learned " + BL.dateLabel(e.date) }));
+        cut();
       }
       pick();
       btn.hidden = list.length < 2;

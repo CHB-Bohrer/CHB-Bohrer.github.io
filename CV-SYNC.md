@@ -16,7 +16,9 @@ publications and news in step with Christopher's CV. Anyone (or any Claude sessi
 3. Update the data blocks in `index.html` to match the CV:
    - `PUBS` (the "PUBLICATIONS: EDIT HERE" block): add new papers and preprints at the top, in the same
      format; update an entry when the CV changes it (for example a preprint that is now published: drop
-     `pre`, set the journal, volume and DOI). Keep existing `d`, `own` and `tp` values. For a new paper,
+     `pre`, set the journal, volume and DOI). Keep existing `d`, `own`, `tp` and `sel` values (`sel:1` puts a paper in
+     the short "Selected" list that visitors see first; give it to a new paper only if Christopher asks),
+     and keep a `doi` or `u` that the CV leaves out. For a new paper,
      write a short neutral `d` (no `own`, so it shows the AI badge) unless the CV has the description in
      his own words, in which case use it and set `own:1`. Pick `tp` from `TOPICS`.
    - `CV` (the "CV: EDIT HERE" block): appointments, education, research, honors, inprep, talks, teaching,

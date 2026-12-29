@@ -212,7 +212,8 @@ ol.refs a{text-decoration-color:var(--line)}
 ol.refs a:hover{text-decoration-color:currentColor;color:var(--acc)}
 .tag{font:500 .68rem/1 var(--mono);letter-spacing:.05em;color:var(--acc);margin-left:8px;text-transform:uppercase;white-space:nowrap}
 .cv-sum{margin-top:5px;font-size:.93rem;color:var(--mut);line-height:1.5}
-.refs-more{margin-top:16px}
+.refs-more{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+.refs-more [hidden]{display:none}
 
 #cv{background:var(--bcv)}
 .cvpdf iframe{display:block;width:100%;height:min(1150px,88vh);border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -249,6 +250,8 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 .join-cols .icon{width:3.1rem;height:3.1rem;border-radius:12px;background:#fff;color:#8E0B18;display:grid;place-items:center;font-size:1.45rem}
 .join-cols h3{font-size:1.25rem}
 .join-cols p{margin-top:.35rem;font-size:1rem;color:var(--mut)}
+.join-cols .jl{display:flex;flex-wrap:wrap;gap:4px 20px}
+.join-cols .jl a{color:#fff;font-weight:600;text-underline-offset:3px;padding:3px 0}
 @media (max-width:920px){.join-in{grid-template-columns:1fr}}
 
 #contact{background:var(--bf);color:var(--ink)}
@@ -267,6 +270,7 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 .social a{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:1.5px solid var(--line);font-size:1.3rem;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
 .social a:hover{background:var(--btn);border-color:var(--btn);color:#fff}
 .legal{max-width:84rem;margin:64px auto 0;padding-top:20px;border-top:1px solid var(--line);font:400 .78rem/1.7 var(--mono);color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}
+.legal nav{flex-basis:100%}
 .legal a{color:var(--mut)}
 .legal a:hover{color:var(--acc)}
 
@@ -302,6 +306,13 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 .mlist a{font-size:1.02rem}
 .methods > div:not(.mlist){align-self:center}
 .mlist li p{margin:6px 0 0;font-size:.92rem;line-height:1.45;color:var(--mut);max-width:none}
+.tlinks{margin-top:14px;font-size:.95rem;line-height:1.4}
+.tlinks [data-pub] a{display:block;font-weight:600;color:var(--ink);text-decoration:none}
+.tlinks [data-pub] a:hover{color:var(--acc)}
+.tlinks [data-pub] span{display:block;margin-top:4px;font:400 .78rem/1.4 var(--mono);color:var(--mut)}
+.tlinks p{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px!important;font-size:.95rem!important}
+.tlinks p a{font-weight:600;color:var(--acc);text-decoration:none;padding:3px 0}
+.tlinks p a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1100px){.mlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.mlist{grid-template-columns:1fr}}
 .mlist li{padding:11px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
@@ -510,6 +521,7 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 </svg><button type="button" class="replay">Replay</button></figure>
         <h3>3D chromatin tracing</h3>
         <p>Super-resolution imaging to trace chromatin folding in 3D, linking genome structure to gene activity cell by cell.</p>
+        <div class="tlinks"><div data-pub="Synthetic analysis of chromatin tracing"></div><p><a href="tutorials.html#chromatin-studio">Chromatin Studio tutorial</a><a href="tutorials.html#raserfish-design-studio">Probe design tutorial</a></p></div>
       </div>
       <div class="theme side rv">
         <figure class="tfig"><svg viewBox="0 0 300 150" role="img" aria-label="Sketch: a promoter switching on and off, and the mRNA count rising in bursts and decaying">
@@ -517,9 +529,9 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 <line x1="12" y1="96" x2="292" y2="96" style="stroke:var(--rule)"/>
 <path d="M12,96 L13,96 L14,96 L15,96 L16,96 L17,96 L18,96 L19,96 L20,96 L21,96 L22,96 L23,96 L24,96 L25,96 L26,96 L27,96 L28,96 L29,96 L30,93.5 L31,88.8 L32,84.2 L33,79.9 L34,75.7 L35,71.8 L36,68 L37,64.4 L38,60.9 L39,57.6 L40,54.4 L41,51.4 L42,48.5 L43,45.8 L44,45.6 L45,47.8 L46,50 L47,52 L48,54 L49,55.9 L50,57.6 L51,59.3 L52,61 L53,62.5 L54,64 L55,65.4 L56,66.8 L57,68.1 L58,69.3 L59,70.5 L60,71.7 L61,72.7 L62,73.8 L63,74.8 L64,75.7 L65,76.6 L66,77.5 L67,78.3 L68,79.1 L69,79.8 L70,80.6 L71,81.3 L72,81.9 L73,82.5 L74,83.1 L75,83.7 L76,84.3 L77,84.8 L78,85.3 L79,85.8 L80,86.2 L81,86.6 L82,87.1 L83,87.5 L84,87.8 L85,88.2 L86,88.5 L87,88.9 L88,89.2 L89,89.5 L90,89.8 L91,90.1 L92,90.3 L93,90.6 L94,90.8 L95,91.1 L96,91.3 L97,91.5 L98,91.7 L99,91.9 L100,92.1 L101,92.2 L102,92.4 L103,92.6 L104,90.3 L105,85.6 L106,81.2 L107,77 L108,73 L109,69.1 L110,65.5 L111,64.4 L112,65.8 L113,67.2 L114,68.5 L115,69.7 L116,70.9 L117,72 L118,73 L119,74.1 L120,75 L121,76 L122,76.9 L123,77.7 L124,78.5 L125,79.3 L126,80 L127,80.8 L128,81.4 L129,82.1 L130,82.7 L131,83.3 L132,83.9 L133,84.4 L134,84.9 L135,85.4 L136,85.9 L137,86.3 L138,86.8 L139,87.2 L140,87.6 L141,87.9 L142,88.3 L143,88.6 L144,89 L145,89.3 L146,89.6 L147,89.9 L148,90.1 L149,90.4 L150,90.6 L151,90.9 L152,91.1 L153,91.3 L154,91.5 L155,91.7 L156,91.9 L157,92.1 L158,89.8 L159,85.2 L160,80.8 L161,76.6 L162,72.6 L163,68.8 L164,65.1 L165,61.6 L166,58.3 L167,55.1 L168,52.1 L169,49.2 L170,46.4 L171,43.7 L172,41.2 L173,38.7 L174,36.4 L175,34.2 L176,32.1 L177,30.1 L178,28.1 L179,26.3 L180,24.5 L181,22.8 L182,23.7 L183,26.9 L184,30 L185,32.9 L186,35.7 L187,38.4 L188,41 L189,43.4 L190,45.7 L191,48 L192,50.1 L193,52.2 L194,54.1 L195,56 L196,57.8 L197,59.5 L198,61.1 L199,62.6 L200,64.1 L201,65.5 L202,66.9 L203,68.2 L204,69.4 L205,70.6 L206,71.7 L207,72.8 L208,73.8 L209,74.8 L210,75.8 L211,76.7 L212,77.5 L213,78.4 L214,79.1 L215,79.9 L216,80.6 L217,81.3 L218,81.9 L219,82.6 L220,83.2 L221,83.7 L222,84.3 L223,84.8 L224,85.3 L225,85.8 L226,86.2 L227,86.7 L228,87.1 L229,87.5 L230,87.9 L231,88.2 L232,88.6 L233,88.9 L234,89.2 L235,89.5 L236,89.8 L237,90.1 L238,90.3 L239,90.6 L240,90.8 L241,91.1 L242,91.3 L243,91.5 L244,91.7 L245,91.9 L246,92.1 L247,92.2 L248,90 L249,85.4 L250,81 L251,76.8 L252,72.7 L253,68.9 L254,65.2 L255,61.7 L256,58.4 L257,55.2 L258,54.6 L259,56.5 L260,58.2 L261,59.9 L262,61.5 L263,63 L264,64.5 L265,65.9 L266,67.2 L267,68.5 L268,69.7 L269,70.9 L270,72 L271,73.1 L272,74.1 L273,75.1 L274,76 L275,76.9 L276,77.8 L277,78.6 L278,79.3 L279,80.1 L280,80.8 L281,81.5 L282,82.1 L283,82.7 L284,83.3 L285,83.9 L286,84.4 L287,84.9 L288,85.4 L289,85.9 L290,86.4 L291,86.8 L292,87.2" fill="none" style="stroke:var(--scarlet)" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M12,134 L13,134 L14,134 L15,134 L16,134 L17,134 L18,134 L19,134 L20,134 L21,134 L22,134 L23,134 L24,134 L25,134 L26,134 L27,134 L28,134 L29,134 L30,134 L30,118 L31,118 L32,118 L33,118 L34,118 L35,118 L36,118 L37,118 L38,118 L39,118 L40,118 L41,118 L42,118 L43,118 L44,118 L44,134 L45,134 L46,134 L47,134 L48,134 L49,134 L50,134 L51,134 L52,134 L53,134 L54,134 L55,134 L56,134 L57,134 L58,134 L59,134 L60,134 L61,134 L62,134 L63,134 L64,134 L65,134 L66,134 L67,134 L68,134 L69,134 L70,134 L71,134 L72,134 L73,134 L74,134 L75,134 L76,134 L77,134 L78,134 L79,134 L80,134 L81,134 L82,134 L83,134 L84,134 L85,134 L86,134 L87,134 L88,134 L89,134 L90,134 L91,134 L92,134 L93,134 L94,134 L95,134 L96,134 L97,134 L98,134 L99,134 L100,134 L101,134 L102,134 L103,134 L104,134 L104,118 L105,118 L106,118 L107,118 L108,118 L109,118 L110,118 L111,118 L111,134 L112,134 L113,134 L114,134 L115,134 L116,134 L117,134 L118,134 L119,134 L120,134 L121,134 L122,134 L123,134 L124,134 L125,134 L126,134 L127,134 L128,134 L129,134 L130,134 L131,134 L132,134 L133,134 L134,134 L135,134 L136,134 L137,134 L138,134 L139,134 L140,134 L141,134 L142,134 L143,134 L144,134 L145,134 L146,134 L147,134 L148,134 L149,134 L150,134 L151,134 L152,134 L153,134 L154,134 L155,134 L156,134 L157,134 L158,134 L158,118 L159,118 L160,118 L161,118 L162,118 L163,118 L164,118 L165,118 L166,118 L167,118 L168,118 L169,118 L170,118 L171,118 L172,118 L173,118 L174,118 L175,118 L176,118 L177,118 L178,118 L179,118 L180,118 L181,118 L182,118 L182,134 L183,134 L184,134 L185,134 L186,134 L187,134 L188,134 L189,134 L190,134 L191,134 L192,134 L193,134 L194,134 L195,134 L196,134 L197,134 L198,134 L199,134 L200,134 L201,134 L202,134 L203,134 L204,134 L205,134 L206,134 L207,134 L208,134 L209,134 L210,134 L211,134 L212,134 L213,134 L214,134 L215,134 L216,134 L217,134 L218,134 L219,134 L220,134 L221,134 L222,134 L223,134 L224,134 L225,134 L226,134 L227,134 L228,134 L229,134 L230,134 L231,134 L232,134 L233,134 L234,134 L235,134 L236,134 L237,134 L238,134 L239,134 L240,134 L241,134 L242,134 L243,134 L244,134 L245,134 L246,134 L247,134 L248,134 L248,118 L249,118 L250,118 L251,118 L252,118 L253,118 L254,118 L255,118 L256,118 L257,118 L258,118 L258,134 L259,134 L260,134 L261,134 L262,134 L263,134 L264,134 L265,134 L266,134 L267,134 L268,134 L269,134 L270,134 L271,134 L272,134 L273,134 L274,134 L275,134 L276,134 L277,134 L278,134 L279,134 L280,134 L281,134 L282,134 L283,134 L284,134 L285,134 L286,134 L287,134 L288,134 L289,134 L290,134 L291,134 L292,134" fill="none" style="stroke:var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="14" y="30" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">mRNA</text><text x="290" y="112" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">promoter on/off</text>
+<text x="14" y="30" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">mRNA</text><text x="290" y="146" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">promoter on/off</text>
 </svg></figure>
-        <div><h3>Transcriptional kinetics</h3><p>How transcription factors and promoter architecture set burst frequency and size, measured in individual cells.</p></div>
+        <div><h3>Transcriptional kinetics</h3><p>How transcription factors and promoter architecture set burst frequency and size, measured in individual cells.</p><div class="tlinks"><div data-pub="3D chromatin architecture, BRD4"></div><p><a href="tutorials.html#sim-live-cell-analysis">Live-cell analysis tutorial</a></p></div></div>
       </div>
       <div class="theme side rv">
         <figure class="tfig"><svg viewBox="0 0 300 150" role="img" aria-label="Sketch: a histogram of mRNA counts per cell with a fitted model distribution drawn over it">
@@ -529,7 +541,7 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 <text x="14" y="142" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">0</text><text x="290" y="142" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">mRNA per cell</text>
 <text x="290" y="30" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="9" style="fill:var(--muted)">model fit</text>
 </svg></figure>
-        <div><h3>Stochastic models</h3><p>Physical models of noisy gene expression, fit directly to imaging data to extract rates and test mechanisms.</p></div>
+        <div><h3>Stochastic models</h3><p>Physical models of noisy gene expression, fit directly to imaging data to extract rates and test mechanisms.</p><div class="tlinks"><div data-pub="A spatially resolved stochastic model"></div><p><a href="start.html">See a gene burst, step by step</a></p></div></div>
       </div>
     </div>
     <div class="methods rv" id="methods">
@@ -539,6 +551,7 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
       <div>
         <h3>Super-resolution methods</h3>
         <p>Super-resolution images are only as good as the analysis behind them. We develop algorithms that remove artifacts from fluorophore blinking, correct localization error, and sharpen 3D precision, so that distances measured inside single cells can be trusted.</p>
+        <div class="tlinks"><p><a href="tutorials.html#lear">LEAR tutorial</a><a href="tutorials.html#ddc">DDC tutorial</a><a href="projects.html">All lab software</a></p></div>
       </div>
       <ul class="mlist" id="methodpubs"></ul>
     </div>
@@ -584,14 +597,14 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
 
 <section id="publications" class="wrap bgf">
   <div class="fieldbg top" aria-hidden="true"><canvas data-seed="53" data-clear=".head, .pubmap" data-min=".2"></canvas></div>
-  <div class="head rv"><h2>Publications</h2><p class="major">Full list with DOIs</p></div>
+  <div class="head rv"><h2>Publications</h2><p class="major">Selected papers first, then the full list with DOIs</p></div>
   <div class="list-in">
     <div class="pubmap" id="pubmap" role="group" aria-label="Publication map by topic and year"></div>
     <div class="filters" role="group" aria-label="Filter publications" id="pubfilters"></div>
     <p class="refs-fn pubstatus" id="pubstatus" aria-live="polite" hidden></p>
     <p class="refs-fn">* These authors contributed equally.</p>
     <div id="publist"></div>
-    <p class="refs-more"><a class="btn" href="https://scholar.google.com/citations?user=F2o-g5cAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+    <p class="refs-more"><button type="button" class="btn special" id="puball" hidden>Show all papers</button><a class="btn" href="https://scholar.google.com/citations?user=F2o-g5cAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
   </div>
 </section>
 
@@ -630,8 +643,10 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
       <p class="mailfb">Mail app not opening? <button class="linkbtn" id="copyem2" type="button">Copy the address</button><span id="copymsg" role="status" aria-live="polite"></span></p>
     </div>
     <ul class="join-cols">
-      <li class="rv"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><div><h3>Graduate students</h3><p>Physics, biophysics, or related programs. Interest in imaging, modeling, or both.</p></div></li>
+      <li class="rv"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><div><h3>Graduate students</h3><p>Physics, biophysics, or related programs. Interest in imaging, modeling, or both.</p><p class="jl"><a href="https://physics.osu.edu/graduate-admissions-how-apply" target="_blank" rel="noopener">Apply to Physics</a><a href="https://biophysics.osu.edu/prospective-students/steps-apply" target="_blank" rel="noopener">Apply to Biophysics</a></p></div></li>
       <li class="rv"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><div><h3>Undergraduates</h3><p>Research projects in image analysis, simulation, and microscopy. No prior lab experience needed.</p></div></li>
+      <li class="rv"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-envelope-simple"/></svg></span><div><h3>What to send</h3><p>A few sentences about what interests you, and a CV.</p></div></li>
+      <li class="rv"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-dna"/></svg></span><div><h3>New to the field?</h3><p>Start with a five-minute story, then see the tools we build.</p><p class="jl"><a href="start.html">The life of one gene</a><a href="tutorials.html">Tutorials</a></p></div></li>
     </ul>
   </div>
 </section>
@@ -656,10 +671,11 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
         <li><a href="mailto:bohrer.49@osu.edu" aria-label="Email"><svg class="ic" aria-hidden="true"><use href="#i-envelope-simple"/></svg></a></li>
       </ul>
     </div>
-    <div class="proof rv" id="rfact" aria-live="polite" hidden><p class="l">Something I learned</p><p class="t" id="rfact-t"></p><div class="ln-row"><button type="button" class="btn" id="rfact-b">Another</button><a class="ln-more" href="learned.html">Everything I have learned</a></div></div>
+    <div class="proof rv" id="rfact" aria-live="polite" hidden><p class="l">Something I learned</p><p class="t" id="rfact-t"></p><button type="button" class="linkbtn ln-rest" id="rfact-m" hidden>Read the rest</button><div class="ln-row"><button type="button" class="btn" id="rfact-b">Another</button><a class="ln-more" href="learned.html">Everything I have learned</a></div></div>
   </div>
   <div class="bigmark" aria-hidden="true">The Bohrer Lab</div>
   <div class="legal">
+    <nav aria-label="More pages"><a href="start.html">The life of one gene</a> &middot; <a href="projects.html">Projects, Code &amp; Fun</a> &middot; <a href="tutorials.html">Tutorials</a> &middot; <a href="learned.html">Things I have learned</a></nav>
     <span>&copy; The Bohrer Lab, The Ohio State University.</span>
     <span>If you have a disability and have trouble accessing this site, email <a href="mailto:bohrer.49@osu.edu">bohrer.49@osu.edu</a> for help.</span>
     <span><a href="https://physics.osu.edu/" target="_blank" rel="noopener">Department of Physics</a> &middot; <a href="https://www.osu.edu/privacy" target="_blank" rel="noopener">Privacy statement</a></span>
@@ -675,31 +691,32 @@ details.cvs[open] > summary .ct .ic-plus{display:none}
    PUBLICATIONS: EDIT HERE. One list feeds Publications and the CV.
    Fields: y year, t title, a short authors, f full authors, j journal, v date/volume/pages,
    doi, u link, pre (preprint), rev (review), d description, own (description written by you, so no AI badge),
-   tp topics for the publication map (any of the keys in TOPICS below).
+   tp topics for the publication map (any of the keys in TOPICS below),
+   sel:1 shows the paper in the short "Selected" list that visitors see first; every paper is under "All".
    ===================================================================== */
 const PUBS=[
  {"y":2026,"t":"Enhancer-promoter proximity predicts transcriptional competence but not transcriptional output in the Drosophila brain","a":"Messina, Remini, Bohrer, et al.","j":"arXiv","pre":1,"u":"https://arxiv.org/abs/2609.03058","d":"Chromatin tracing in the adult fly brain shows that enhancer-promoter proximity marks which neurons can express a gene, but does not set how much they express.","f":"Messina O, Remini L, Bohrer CH, Fiche J-B, Walter J-C, Parmeggiani A, Nollmann M","v":"2026 Sep 2. arXiv:2609.03058.","tp":["trace"]},
  {"y":2026,"t":"Cell size-dependent mRNA transcription drives proteome remodeling","a":"You, Bohrer, Rumde, et al.","j":"Cell Reports","d":"Links cell size to transcription rates and shows how size-dependent mRNA output reshapes the proteome.","f":"You DS, Bohrer CH, Rumde PH, Sanidas I, Swaffer MP, Larson DR, Elias JE, Lanz MC, Skotheim JM","v":"2026 Jun 23;45(6):117488.","doi":"10.1016/j.celrep.2026.117488","u":"https://doi.org/10.1016/j.celrep.2026.117488","tp":["models"]},
  {"y":2026,"t":"Highly constrained kinetic models for single-cell gene expression analysis","a":"Cho, Bohrer, Trzaskoma, et al.","j":"bioRxiv","pre":1,"u":"https://doi.org/10.64898/2026.05.22.727214","d":"Builds tightly constrained kinetic models so that transcription rates can be read reliably from single-cell data.","f":"Cho HJ, Bohrer CH, Trzaskoma P, Kim JM, Pekowska A, Casellas RC, Patro R, Chow CC, Larson DR","v":"2026 May 25.","doi":"10.64898/2026.05.22.727214","tp":["models"]},
- {"y":2025,"t":"A methodology to reduce the localization error in multi-loci microscopy provides new insights into enhancer biology","a":"Bohrer, Larson","j":"PLOS Computational Biology","d":"Develops LEAR, a post-processing method that improves the resolution of multi-loci microscopy data without new experiments. Applying it partially resolved a major discrepancy in the field and revealed a direct correlation between enhancer-promoter proximity and transcriptional bursting at the Sox2 locus.","f":"Bohrer CH, Larson DR","v":"2025 Dec 17;21(12):e1013796.","own":1,"tp":["trace","methods"]},
- {"y":2025,"t":"Chromosomal topological domain formation modulates transcription and the coupling of neighboring genes in Escherichia coli","a":"Yehya, Bohrer, Yu, et al.","j":"bioRxiv","pre":1,"d":"Co-first-author study using a synthetic E. coli system to control local chromosome topology. Single-cell measurements show that forming a topological domain represses transcription and changes how neighboring genes are coupled, in a supercoiling-dependent way.","f":"Yehya N*, Bohrer CH*, Yu Q, Hathcock D, Goldberg BI, Leng S, Harris FE, Hendrix H, White M, Leng F, Meyer S, Tu Y, Xiao J","v":"2025 Nov 23.","doi":"10.1101/2025.11.23.690031","u":"https://doi.org/10.1101/2025.11.23.690031","own":1,"tp":["bacteria"]},
+ {"y":2025,"t":"A methodology to reduce the localization error in multi-loci microscopy provides new insights into enhancer biology","a":"Bohrer, Larson","j":"PLOS Computational Biology","d":"Develops LEAR, a post-processing method that improves the resolution of multi-loci microscopy data without new experiments. Applying it partially resolved a major discrepancy in the field and revealed a direct correlation between enhancer-promoter proximity and transcriptional bursting at the Sox2 locus.","f":"Bohrer CH, Larson DR","v":"2025 Dec 17;21(12):e1013796.","doi":"10.1371/journal.pcbi.1013796","u":"https://doi.org/10.1371/journal.pcbi.1013796","own":1,"tp":["trace","methods"],"sel":1},
+ {"y":2025,"t":"Chromosomal topological domain formation modulates transcription and the coupling of neighboring genes in Escherichia coli","a":"Yehya, Bohrer, Yu, et al.","j":"bioRxiv","pre":1,"d":"Co-first-author study using a synthetic E. coli system to control local chromosome topology. Single-cell measurements show that forming a topological domain represses transcription and changes how neighboring genes are coupled, in a supercoiling-dependent way.","f":"Yehya N*, Bohrer CH*, Yu Q, Hathcock D, Goldberg BI, Leng S, Harris FE, Hendrix H, White M, Leng F, Meyer S, Tu Y, Xiao J","v":"2025 Nov 23.","doi":"10.1101/2025.11.23.690031","u":"https://doi.org/10.1101/2025.11.23.690031","own":1,"tp":["bacteria"],"sel":1},
  {"y":2024,"t":"Light-dependent modulation of protein localization and function in living bacteria cells","a":"McQuillen, Perez, Yang, et al.","j":"Nature Communications","u":"https://doi.org/10.1038/s41467-024-54974-9","d":"An optogenetic tool for moving proteins within live bacteria with light and testing how location controls function.","f":"McQuillen R, Perez AJ, Yang X, Bohrer CH, Smith EL, Chareyre S, Tsui HC, Bruce KE, Hla YM, McCausland JW, Winkler ME, Goley E, Ramamurthi K, Xiao J","v":"2024 Dec 30;15(1):10746.","doi":"10.1038/s41467-024-54974-9","tp":["bacteria","methods"]},
  {"y":2024,"t":"Enhancers: a focus on synthetic biology and correlated gene expression","a":"Bohrer, Fursova, Larson","j":"ACS Synthetic Biology","u":"https://doi.org/10.1021/acssynbio.4c00244","d":"Review of how enhancers coordinate the expression of multiple genes and how that can be used in synthetic circuits.","f":"Bohrer CH, Fursova NA, Larson DR","v":"2024 Sep 14;13(10):3093-108.","doi":"10.1021/acssynbio.4c00244","rev":1,"tp":["trace"]},
  {"y":2024,"t":"3D chromatin architecture, BRD4, and Mediator have distinct roles in regulating genome-wide transcriptional bursting and gene network","a":"Trzaskoma, Jung, Pekowska, et al.","j":"Science Advances","u":"https://doi.org/10.1126/sciadv.adl4893","d":"Separates the contributions of genome folding, BRD4, and Mediator to burst frequency and size across the genome.","f":"Trzaskoma P, Jung S, Pekowska A, Bohrer CH, Wang X, Naz F, Dell’Orso S, Dubois WD, Olivera A, Vartak SV, Zhao Y, Nayak S, Overmiller A, Morasso M, Sartorelli V, Larson D, Chow C, Casellas R, O’Shea J","v":"2024 Aug 9;10(32):eadl4893.","doi":"10.1126/sciadv.adl4893","tp":["trace","models"]},
  {"y":2024,"t":"High-throughput image processing software for the study of nuclear architecture and gene expression","a":"Keikhosravi, Almansour, Bohrer, et al.","j":"Scientific Reports","d":"Software for analyzing large imaging screens of nuclear organization and gene expression.","f":"Keikhosravi A, Almansour F, Bohrer CH, Fursova NA, Guin K, Sood V, Misteli T, Larson DR, Pegoraro G","v":"2024 Aug 8;14(1):18426.","doi":"10.1038/s41598-024-66600-1","u":"https://doi.org/10.1038/s41598-024-66600-1","tp":["methods","trace"]},
- {"y":2023,"t":"Synthetic analysis of chromatin tracing and live-cell imaging indicates pervasive spatial coupling between genes","a":"Bohrer, Larson","j":"eLife","u":"https://doi.org/10.7554/eLife.81861","d":"Integrates fixed-cell chromatin tracing with live-cell imaging to show that spatial proximity (under 300 nm), not linear genomic distance, predicts coordinated transcriptional bursting.","f":"Bohrer CH, Larson DR","v":"2023 Feb 15;12:e81861.","doi":"10.7554/eLife.81861","own":1,"tp":["trace"]},
+ {"y":2023,"t":"Synthetic analysis of chromatin tracing and live-cell imaging indicates pervasive spatial coupling between genes","a":"Bohrer, Larson","j":"eLife","u":"https://doi.org/10.7554/eLife.81861","d":"Integrates fixed-cell chromatin tracing with live-cell imaging to show that spatial proximity (under 300 nm), not linear genomic distance, predicts coordinated transcriptional bursting.","f":"Bohrer CH, Larson DR","v":"2023 Feb 15;12:e81861.","doi":"10.7554/eLife.81861","own":1,"tp":["trace"],"sel":1},
  {"y":2022,"t":"A spatially resolved stochastic model reveals the role of supercoiling in transcription regulation","a":"Geng, Bohrer, Yehya, et al.","j":"PLOS Computational Biology","d":"A stochastic model where supercoiling generated by RNA polymerase feeds back on transcription along the DNA.","f":"Geng Y, Bohrer CH, Yehya N, Hendrix H, Shachaf L, Liu J, Xiao J, Roberts E","v":"2022 Sep 19;18(9):e1009788.","doi":"10.1371/journal.pcbi.1009788","u":"https://doi.org/10.1371/journal.pcbi.1009788","tp":["models","bacteria"]},
  {"y":2021,"t":"The stochastic genome and its role in gene expression","a":"Bohrer, Larson","j":"Cold Spring Harbor Perspectives in Biology","u":"https://doi.org/10.1101/cshperspect.a040386","d":"Review of randomness in gene expression and how genome structure and dynamics contribute to it.","f":"Bohrer CH, Larson DR","v":"2021 Oct 1;13(10):a040386.","doi":"10.1101/cshperspect.a040386","rev":1,"tp":["models","trace"]},
- {"y":2021,"t":"A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM","a":"Bohrer, Yang, Thakur, et al.","j":"Nature Methods","u":"https://doi.org/10.1038/s41592-021-01154-y","d":"Corrects blinking artifacts, a common source of false molecular clusters in super-resolution microscopy. The method has since been integrated into other software such as TARDIS.","f":"Bohrer CH, Yang X, Thakur S, Weng X, Tenner B, McQuillen R, Ross B, Wooten M, Chen X, Zhang J, Roberts E, Xiao J","v":"2021 Jun;18(6):669-77.","doi":"10.1038/s41592-021-01154-y","own":1,"tp":["methods"]},
+ {"y":2021,"t":"A pairwise distance distribution correction (DDC) algorithm to eliminate blinking-caused artifacts in SMLM","a":"Bohrer, Yang, Thakur, et al.","j":"Nature Methods","u":"https://doi.org/10.1038/s41592-021-01154-y","d":"Corrects blinking artifacts, a common source of false molecular clusters in super-resolution microscopy. The method has since been integrated into other software such as TARDIS.","f":"Bohrer CH, Yang X, Thakur S, Weng X, Tenner B, McQuillen R, Ross B, Wooten M, Chen X, Zhang J, Roberts E, Xiao J","v":"2021 Jun;18(6):669-77.","doi":"10.1038/s41592-021-01154-y","own":1,"tp":["methods"],"sel":1},
  {"y":2021,"t":"Tau forms oligomeric complexes on microtubules that are distinct from tau aggregates","a":"Gyparaki, Arab, Sorokina, et al.","j":"PNAS","d":"Super-resolution imaging shows tau forms small oligomers on microtubules that differ from disease-associated aggregates.","f":"Gyparaki MT, Arab A, Sorokina EM, Santiago-Ruiz AN, Bohrer CH, Xiao J, Lakadamyali M","v":"2021 May 11;118(19):e2021461118.","doi":"10.1073/pnas.2021461118","u":"https://doi.org/10.1073/pnas.2021461118","tp":["methods"]},
  {"y":2020,"t":"Spatially compartmentalized phase regulation of a Ca2+-cAMP-PKA oscillatory circuit","a":"Tenner, Getz, Ross, et al.","j":"eLife","d":"Shows that signaling oscillations keep different phase relationships in different parts of the cell.","f":"Tenner B, Getz M, Ross B, Ohadi D, Bohrer CH, Greenwald E, Mehta S, Xiao J, Rangamani P, Zhang J","v":"2020 Nov 17;9:e55013.","doi":"10.7554/eLife.55013","u":"https://doi.org/10.7554/eLife.55013","tp":["models"]},
- {"y":2020,"t":"Complex diffusion in bacteria","a":"Bohrer, Xiao","j":"Physical Microbiology","d":"Book chapter on how molecules move inside crowded bacterial cells and how to measure it.","f":"Bohrer CH, Xiao J","v":"2020:15-43.","rev":1,"tp":["bacteria"]},
- {"y":2019,"t":"Spatial organization of RNA polymerase and its relationship with transcription in Escherichia coli","a":"Weng, Bohrer, Bettridge, et al.","j":"PNAS","d":"Co-first-author analysis of super-resolution data showing that RNA polymerase clusters are active transcription centers, but that their spatial organization is independent of transcription activity and set by nucleoid structure.","f":"Weng X*, Bohrer CH*, Bettridge K, Lagda AC, Cagliero C, Jin DJ, Xiao J","v":"2019 Oct 1;116(40):20115-23.","doi":"10.1073/pnas.1903968116","u":"https://doi.org/10.1073/pnas.1903968116","own":1,"tp":["bacteria","methods"]},
+ {"y":2020,"t":"Complex diffusion in bacteria","a":"Bohrer, Xiao","j":"Physical Microbiology","d":"Book chapter on how molecules move inside crowded bacterial cells and how to measure it.","f":"Bohrer CH, Xiao J","v":"2020:15-43.","doi":"10.1007/978-3-030-46886-6_2","u":"https://doi.org/10.1007/978-3-030-46886-6_2","rev":1,"tp":["bacteria"]},
+ {"y":2019,"t":"Spatial organization of RNA polymerase and its relationship with transcription in Escherichia coli","a":"Weng, Bohrer, Bettridge, et al.","j":"PNAS","d":"Co-first-author analysis of super-resolution data showing that RNA polymerase clusters are active transcription centers, but that their spatial organization is independent of transcription activity and set by nucleoid structure.","f":"Weng X*, Bohrer CH*, Bettridge K, Lagda AC, Cagliero C, Jin DJ, Xiao J","v":"2019 Oct 1;116(40):20115-23.","doi":"10.1073/pnas.1903968116","u":"https://doi.org/10.1073/pnas.1903968116","own":1,"tp":["bacteria","methods"],"sel":1},
  {"y":2018,"t":"Cell fate potentials and switching kinetics uncovered in a classic bistable genetic switch","a":"Fang, Liu, Bohrer, et al.","j":"Nature Communications","d":"Maps the effective landscape and switching rates of the lambda phage genetic switch.","f":"Fang X, Liu Q, Bohrer CH, Hensel Z, Han W, Wang J, Xiao J","v":"2018 Jul 17;9(1):2787.","doi":"10.1038/s41467-018-05071-1","u":"https://doi.org/10.1038/s41467-018-05071-1","tp":["models"]},
  {"y":2018,"t":"Improved single-molecule localization precision in astigmatism-based 3D superresolution imaging using weighted likelihood estimation","a":"Bohrer, Yang, Lyu, Wang, Xiao","j":"bioRxiv","pre":1,"u":"https://doi.org/10.1101/304816","d":"Co-first-author weighted likelihood framework that improves localization precision in astigmatism-based 3D super-resolution imaging. Development stopped after a similar method appeared in the literature.","f":"Bohrer CH*, Yang X*, Lyu Z, Wang SC, Xiao J","v":"2018 Jan 1:304816.","doi":"10.1101/304816","own":1,"tp":["methods"]},
  {"y":2017,"t":"Biospark: scalable analysis of large numerical data sets from biological simulations and experiments using Hadoop and Spark","a":"Klein, Sharma, Bohrer, et al.","j":"Bioinformatics","d":"A framework for analyzing very large simulation and experimental datasets on distributed computing clusters.","f":"Klein M, Sharma R, Bohrer CH, Avelis CM, Roberts E","v":"2017 Jan 15;33(2):303-5.","doi":"10.1093/bioinformatics/btw614","u":"https://doi.org/10.1093/bioinformatics/btw614","tp":["methods"]},
- {"y":2017,"t":"Reduction of confinement error in single-molecule tracking in live bacterial cells using SPICER","a":"Bohrer, Bettridge, Xiao","j":"Biophysical Journal","d":"Reduces confinement-induced bias in single-molecule tracking in small bacterial cells by using both long- and short-axis displacements, improving estimates of diffusion coefficients and state transitions.","f":"Bohrer CH, Bettridge K, Xiao J","v":"2017 Feb 28;112(4):568-74.","doi":"10.1016/j.bpj.2017.01.004","u":"https://doi.org/10.1016/j.bpj.2017.01.004","own":1,"tp":["methods","bacteria"]},
- {"y":2016,"t":"A biophysical model of supercoiling dependent transcription predicts a structural aspect to gene regulation","a":"Bohrer, Roberts","j":"BMC Biophysics","u":"https://doi.org/10.1186/s13628-016-0027-0","d":"Shows that transcription-generated supercoiling can couple the activity of neighboring genes in a topological domain, predicting correlated, synchronized bursts of mRNA production.","f":"Bohrer CH, Roberts E","v":"2016 Dec;9(1):2.","doi":"10.1186/s13628-016-0027-0","own":1,"tp":["models","bacteria"]},
+ {"y":2017,"t":"Reduction of confinement error in single-molecule tracking in live bacterial cells using SPICER","a":"Bohrer, Bettridge, Xiao","j":"Biophysical Journal","d":"Reduces confinement-induced bias in single-molecule tracking in small bacterial cells by using both long- and short-axis displacements, improving estimates of diffusion coefficients and state transitions.","f":"Bohrer CH, Bettridge K, Xiao J","v":"2017 Feb 28;112(4):568-74.","doi":"10.1016/j.bpj.2017.01.004","u":"https://doi.org/10.1016/j.bpj.2017.01.004","own":1,"tp":["methods","bacteria"],"sel":1},
+ {"y":2016,"t":"A biophysical model of supercoiling dependent transcription predicts a structural aspect to gene regulation","a":"Bohrer, Roberts","j":"BMC Biophysics","u":"https://doi.org/10.1186/s13628-016-0027-0","d":"Shows that transcription-generated supercoiling can couple the activity of neighboring genes in a topological domain, predicting correlated, synchronized bursts of mRNA production.","f":"Bohrer CH, Roberts E","v":"2016 Dec;9(1):2.","doi":"10.1186/s13628-016-0027-0","own":1,"tp":["models","bacteria"],"sel":1},
  {"y":2015,"t":"Dynamics of simple gene-network motifs subject to extrinsic fluctuations","a":"Roberts, Be'er, Bohrer, et al.","j":"Physical Review E","d":"How fluctuations from outside a circuit change the behavior of common gene-network motifs.","f":"Roberts E, Be’er S, Bohrer CH, Sharma R, Assaf M","v":"2015 Dec 31;92(6):062717.","doi":"10.1103/PhysRevE.92.062717","u":"https://doi.org/10.1103/PhysRevE.92.062717","tp":["models"]},
  {"y":2013,"t":"Long-loop G-quadruplexes are misfolded population minorities with fast transition kinetics in human telomeric sequences","a":"Koirala, Ghimire, Bohrer, et al.","j":"Journal of the American Chemical Society","d":"Single-molecule measurements of rare, fast-switching DNA G-quadruplex structures in telomeric sequences.","f":"Koirala D, Ghimire C, Bohrer CH, Sannohe Y, Sugiyama H, Mao H","v":"2013 Jan 31;135(6):2235-41.","doi":"10.1021/ja309668t","u":"https://doi.org/10.1021/ja309668t","tp":["dna"]},
 ];
@@ -800,7 +817,7 @@ const SOCIAL={
   bsky:{name:"Bluesky",handle:"@cbohrer3141.bsky.social",url:"https://bsky.app/profile/cbohrer3141.bsky.social",icon:"butterfly"}
 };
 const NEWS=[
-  {d:"2027-01",tag:"Lab",t:"The Bohrer Lab opens at Ohio State",x:"Christopher starts as Assistant Professor in the Department of Physics at The Ohio State University. The group is recruiting graduate students and undergraduates.",u:"#join",ul:"See open positions"},
+  {d:"2027-01",tag:"Lab",t:"The Bohrer Lab opens at Ohio State",x:"Christopher starts as Assistant Professor in the Department of Physics at The Ohio State University. The group is recruiting graduate students and undergraduates.",u:"#join",ul:"Join the lab"},
   {d:"2026-09",tag:"Preprint",t:"Enhancer-promoter proximity in the fly brain",x:"New preprint: enhancer-promoter proximity predicts transcriptional competence, but not transcriptional output, in the Drosophila brain.",pub:"Enhancer-promoter proximity predicts"},
   {d:"2026-06",tag:"Paper",t:"Cell size and transcription, in Cell Reports",x:"Published: cell size-dependent mRNA transcription drives proteome remodeling.",pub:"Cell size-dependent mRNA transcription"},
   {d:"2026-05",tag:"Preprint",t:"Highly constrained kinetic models for single-cell gene expression",x:"New bioRxiv preprint on kinetic models that let transcription rates be read reliably from single-cell data.",pub:"Highly constrained kinetic models"},
@@ -840,13 +857,14 @@ const ico=(n,c)=>`<svg class="ic ${c||""}" aria-hidden="true"><use href="#i-${n}
 })();
 
 /* ---------- Publications, grouped by year, with filter ---------- */
-let pf="All",pt=null;const PF=["All","Published","Preprints"];
+const HOME=PUBS.some(p=>p.sel)?"Selected":"All";
+let pf=HOME,pt=null;const PF=[...new Set([HOME,"All","Published","Preprints"])];
 const TOP=typeof TOPICS!=="undefined"?TOPICS:[];
 const tname=k=>(TOP.find(t=>t[0]===k)||[k,k])[1];
 const inTopic=p=>!pt||(p.tp||[]).includes(pt);
-const inStatus=p=>pf==="All"||(pf==="Preprints"?p.pre:!p.pre);
+const inStatus=p=>pf==="All"||(pf==="Selected"?p.sel:pf==="Preprints"?p.pre:!p.pre);
 function drawPubs(){
-  document.getElementById("pubfilters").innerHTML=PF.map(f=>`<button type="button" aria-pressed="${f===pf}" data-f="${f}">${f}</button>`).join("");
+  document.getElementById("pubfilters").innerHTML=PF.map(f=>`<button type="button" aria-pressed="${f===pf}" data-f="${f}">${f==="All"?"All "+PUBS.length:f}</button>`).join("");
   const list=PUBS.filter(p=>inStatus(p)&&inTopic(p));
   const yrs=[...new Set(list.map(p=>p.y))];
   document.getElementById("publist").innerHTML=yrs.map(y=>`<section class="yg"><h3>${y}</h3><ol class="refs">`+list.filter(p=>p.y===y).map(p=>{
@@ -854,11 +872,12 @@ function drawPubs(){
     return `<li id="pub-${PUBS.indexOf(p)}">${hiA(p.f||p.a)}. ${p.rev?"(Review) ":""}<a href="${link(p)}" target="_blank" rel="noopener">${italicize(p.t)}</a>. <em>${E(p.j)}</em>. ${E(p.v||p.y)}${doi}${p.pre?'<span class="tag">Preprint</span>':""}<div class="cv-sum">${E(p.d)}</div></li>`;
   }).join("")+`</ol></section>`).join("")||'<p class="refs-fn">No papers match these filters.</p>';
   const st=document.getElementById("pubstatus");
-  if(pt||pf!=="All"){st.hidden=false;st.innerHTML=`Showing ${list.length} of ${PUBS.length} papers${pt?" on "+E(tname(pt)):""}${pf!=="All"?" ("+pf.toLowerCase()+")":""}. <button type="button" class="linkbtn" id="pubclear">Clear filters</button>`;}
+  document.getElementById("puball").hidden=pf!=="Selected";
+  if(pt||(pf!=="All"&&pf!==HOME)){st.hidden=false;st.innerHTML=`Showing ${list.length} of ${PUBS.length} papers${pt?" on "+E(tname(pt)):""}${pf!=="All"?" ("+pf.toLowerCase()+")":""}. <button type="button" class="linkbtn" id="pubclear">Clear filters</button>`;}
   else{st.hidden=true;st.innerHTML="";}
 }
 /* ---------- Publication map: one dot per paper, one lane per topic ---------- */
-const X0=2012.8,X1=2027.2,MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const YMAX=Math.max(...PUBS.map(p=>p.y)),X0=2012.8,X1=YMAX+1.2,MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const when=p=>{const m=/^(\d{4})\s+([A-Za-z]{3})/.exec(p.v||"");const i=m?MO.indexOf(m[2]):-1;return p.y+(i>=0?i/12:.5);};
 const pct=w=>((w-X0)/(X1-X0)*100);
 function buildMap(){
@@ -873,7 +892,7 @@ function buildMap(){
       return `<button type="button" class="pm-dot${p.pre?" pre":""}" style="left:${x.toFixed(2)}%;--dy:${off}px" data-i="${i}" aria-label="${p.y}, ${E(p.j)}: ${E(p.t)}"></button>`;}).join("");
     return `<div class="pm-row"><button type="button" class="pm-lab" data-k="${k}" aria-pressed="false"><span>${E(label)}</span><small>${ps.length}</small></button><div class="pm-track">${dots}</div></div>`;
   }).join("");
-  let yt="";for(let y=2013;y<=2026;y++)yt+=`<span class="yt" style="left:${pct(y+.5).toFixed(2)}%">${y}</span>`;
+  let yt="";for(let y=2013;y<=YMAX;y++)yt+=`<span class="yt" style="left:${pct(y+.5).toFixed(2)}%">${y}</span>`;
   host.innerHTML=lanes+`<div class="pm-axis"><span></span><div class="ax">${yt}</div></div><p class="pm-legend"><i class="pm-key"></i>published <i class="pm-key pre"></i>preprint. Choose a topic to filter the list, or a dot to jump to that paper.</p><div class="pm-tip" id="pmtip" role="tooltip" hidden></div>`;
 }
 function mapState(){
@@ -884,12 +903,13 @@ function mapState(){
 function sync(){drawPubs();mapState();}
 function goto(i){const p=PUBS[i];if(!inStatus(p))pf="All";if(!inTopic(p))pt=null;sync();
   const el=document.getElementById("pub-"+i);if(el){el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1900);}}
-document.getElementById("pubfilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pf=b.dataset.f;sync();});
-document.getElementById("pubstatus").addEventListener("click",e=>{if(e.target.closest("#pubclear")){pf="All";pt=null;sync();}});
+document.getElementById("pubfilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pf=b.dataset.f;if(pf==="Selected")pt=null;sync();document.querySelector(`#pubfilters [data-f="${pf}"]`).focus({preventScroll:true});});
+document.getElementById("puball").addEventListener("click",()=>{pf="All";sync();document.querySelector('#pubfilters [data-f="All"]').focus({preventScroll:true});});
+document.getElementById("pubstatus").addEventListener("click",e=>{if(e.target.closest("#pubclear")){pf=HOME;pt=null;sync();}});
 (function(){
   const host=document.getElementById("pubmap");
   host.addEventListener("click",e=>{const l=e.target.closest(".pm-lab"),d=e.target.closest(".pm-dot");
-    if(l){pt=pt===l.dataset.k?null:l.dataset.k;sync();}else if(d)goto(+d.dataset.i);});
+    if(l){pt=pt===l.dataset.k?null:l.dataset.k;if(pf==="Selected")pf="All";else if(!pt&&pf==="All")pf=HOME;sync();}else if(d)goto(+d.dataset.i);});
   const tip=()=>document.getElementById("pmtip");
   function show(d){const p=PUBS[+d.dataset.i],t=tip();
     host.querySelectorAll(`.pm-dot[data-i="${d.dataset.i}"]`).forEach(x=>x.classList.add("hl"));
@@ -945,8 +965,12 @@ document.getElementById("copyem2").addEventListener("click",()=>{
   try{navigator.clipboard.writeText(t).then(ok,show);}catch(_){show();}});
 
 /* ---------- Something I learned: fed by learned.md (my own words; the box stays hidden while the file is empty) ---------- */
-Learned.mountFactBox(document.getElementById("rfact"),document.getElementById("rfact-t"),document.getElementById("rfact-b"));
+Learned.mountFactBox(document.getElementById("rfact"),document.getElementById("rfact-t"),document.getElementById("rfact-b"),document.getElementById("rfact-m"));
 
+
+/* ---------- Key paper under each research topic: data-pub is the start of a title in PUBS ---------- */
+document.querySelectorAll(".tlinks [data-pub]").forEach(el=>{const p=find(el.dataset.pub);
+  if(p)el.innerHTML=`<a href="${link(p)}" target="_blank" rel="noopener">${italicize(p.t)}</a><span>${E(p.j)}, ${p.y}</span>`;});
 
 /* ---------- Methods papers ---------- */
 (function(){
