@@ -79,7 +79,7 @@ img{max-width:100%}
 .wrap{padding:clamp(72px,9vw,128px) max(24px,env(safe-area-inset-right,0px)) clamp(72px,9vw,128px) max(24px,env(safe-area-inset-left,0px))}
 .head{text-align:center;max-width:44rem;margin:0 auto clamp(40px,5vw,64px)}
 .head .major{margin-top:.9rem}
-.content h2,.head h2{font-size:clamp(2.1rem,3.8vw,3.2rem)}
+.content h2,.head h1,.head h2{font-size:clamp(2.1rem,3.8vw,3.2rem)}
 .major{margin-top:.75rem;font-size:1.15rem;font-weight:400;color:var(--mut);line-height:1.4}
 /* ---------- header ---------- */
 #hdr{position:sticky;top:0;z-index:40;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--hdr);color:var(--hdrink);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -138,6 +138,30 @@ img{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){.st-step{opacity:1;transform:none;transition:none}.st-prog b{transition:none}}
 
+/* ---------- your turn: run the gene in 96 cells ---------- */
+#play{background:var(--b1);border-top:1px solid var(--line);scroll-margin-top:0}
+.pl{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:32px 64px;align-items:start}
+.pl-fig{margin:0;background:linear-gradient(180deg,#11151C,#0B0E13);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;color:#E9ECF1}
+.pl-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:2px 4px 10px;font:400 .78rem/1.35 var(--mono);color:#98A0AD;font-variant-numeric:tabular-nums}
+.pl-cap b{font:600 1.02rem/1.2 var(--sans);color:#E9ECF1}
+#pl-cells{display:block;width:100%;aspect-ratio:12/8}
+#pl-hist{display:block;width:100%;height:190px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.pl-ctl{display:grid;gap:22px}
+.pl-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+.pl-ctl output{font:500 .85rem/1.3 var(--mono);color:var(--acc);white-space:nowrap}
+.pl-ctl input{display:block;width:100%;height:28px;margin:4px 0 0;accent-color:var(--spark);cursor:pointer}
+.pl-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pl-out dt{font-size:.92rem;line-height:1.35;color:var(--mut)}
+.pl-out dd{margin:4px 0 0;font:600 1.9rem/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.pl h3{margin-top:26px;font-size:1.25rem}
+.pl-goals{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.pl-goals li{display:flex;gap:12px;line-height:1.45;color:var(--mut)}
+.pl-goals li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:1.5px solid var(--mut)}
+.pl-goals li.next{color:var(--ink)}
+.pl-goals li.done{color:var(--ink)}
+.pl-goals li.done::before{border-color:var(--spark);background:var(--spark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.3l3 3 6-6.4' fill='none' stroke='%2311151A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.pl-say{margin-top:18px;min-height:5em}
+@media (max-width:920px){.pl{grid-template-columns:minmax(0,1fr)}.pl-fig{padding:10px}#pl-hist{height:160px}}
 
 body{background:var(--b3)}
 </style>
@@ -150,7 +174,7 @@ body{background:var(--b3)}
 </header>
 <main>
 <section id="start" class="wrap" aria-labelledby="st-h">
-  <div class="head"><p class="st-eyebrow">Start here</p><h2 id="st-h">The life of one gene</h2><p class="major">A five-minute story for undergraduates, prospective students and anyone curious. Scroll to follow a single gene as it switches on, fires and falls silent.</p></div>
+  <div class="head"><p class="st-eyebrow">Start here</p><h1 id="st-h">The life of one gene</h1><p class="major">A five-minute story for undergraduates, prospective students and anyone curious. Scroll to follow a single gene as it switches on, fires and falls silent, then run one yourself.</p></div>
   <div class="st">
     <figure class="st-fig" aria-describedby="st-live">
       <div class="st-now"><span id="st-n">01 / 07</span><b id="st-t">Meet the gene</b></div>
@@ -194,13 +218,14 @@ body{background:var(--b3)}
       <li class="st-step" data-t="Silence">
         <span class="k">05</span>
         <h3>Silence</h3>
-        <p>The factor lets go and the promoter switches off. Polymerases already on the gene finish their copies, then nothing new starts. The gene can stay quiet for minutes or hours.</p>
+        <p>The factor lets go and the promoter switches off. Polymerases already on the gene finish their copies, then nothing new starts. The gene can stay quiet for minutes or hours; the animation here is sped up.</p>
         <p>Its messenger RNAs drift away to be made into protein and are slowly broken down, so the count falls.</p>
+        <div class="actions"><button class="btn" type="button" id="st-fire">Fire another burst</button></div>
       </li>
       <li class="st-step" data-t="Why it is random">
         <span class="k">06</span>
         <h3>Why it is random, and why that matters</h3>
-        <p>Each step depends on a handful of molecules finding each other, so the timing is random. Two identical cells side by side can hold very different numbers of the same messenger RNA.</p>
+        <p>Each step depends on a handful of molecules finding each other, so the timing is random. Two identical cells side by side can hold very different numbers of the same messenger RNA. The inset follows eight of them, with the count in each.</p>
         <p>That randomness is not a flaw to ignore. Cells have evolved ways to tune it, and we want to know how: we watch these steps in single cells with super-resolution microscopy and build physical models that explain the timing.</p>
       </li>
       <li class="st-step" data-t="When the switch breaks">
@@ -209,9 +234,37 @@ body{background:var(--b3)}
         <p>Healthy tissue depends on this timing. Genes that tell a cell to grow and divide should fire only when growth is needed, then fall quiet. Many diseases, including most cancers, involve genes switched on at the wrong time or at the wrong level.</p>
         <p>In Burkitt lymphoma, a cancer of immune cells, a chromosome rearrangement moves the growth gene <i>MYC</i> next to a powerful enhancer that normally drives antibody production. The gene fires far more often than it should, its messenger RNA piles up, and the cells keep dividing. Learning exactly how enhancers set the rhythm of bursting is how we understand what goes wrong.</p>
         <p>If that sounds like the kind of puzzle you want to work on, come talk to us.</p>
-        <div class="actions"><a class="btn special" href="index.html#join">Join the lab</a><a class="btn" href="index.html#four">See the research</a></div>
+        <div class="actions"><a class="btn special" href="#play">Now run a gene yourself</a><a class="btn" href="index.html#join">Join the lab</a></div>
       </li>
     </ol>
+  </div>
+</section>
+<section id="play" class="wrap" aria-labelledby="pl-h">
+  <div class="head"><p class="st-eyebrow">Your turn</p><h2 id="pl-h">Run the gene yourself</h2><p class="major">Here are 96 cells with exactly the same gene and exactly the same settings. You choose the settings. Chance does the rest.</p></div>
+  <div class="pl">
+    <figure class="pl-fig">
+      <div class="pl-cap"><b>mRNA count in each cell</b><span id="pl-clock">hour 0</span></div>
+      <canvas id="pl-cells" role="img" aria-label="A grid of 96 identical cells. Each shows its current number of messenger RNAs and is a deeper red when it holds more. A ring appears when its gene fires a burst."></canvas>
+      <canvas id="pl-hist" role="img" aria-label="Histogram of messenger RNA counts across the 96 cells, with a line showing the spread that theory predicts."></canvas>
+    </figure>
+    <div>
+      <div class="pl-ctl">
+        <div><label for="pl-f">How often it fires <output id="pl-fo" for="pl-f"></output></label><input id="pl-f" type="range" min="0.1" max="4" step="0.1" value="0.5"></div>
+        <div><label for="pl-b">Size of each burst <output id="pl-bo" for="pl-b"></output></label><input id="pl-b" type="range" min="1" max="40" step="1" value="10"></div>
+        <div><label for="pl-l">How long an mRNA lasts <output id="pl-lo" for="pl-l"></output></label><input id="pl-l" type="range" min="1" max="8" step="0.5" value="3"></div>
+      </div>
+      <dl class="pl-out">
+        <div><dt>Average per cell, in the long run</dt><dd id="pl-m"></dd></div>
+        <div><dt>Cell-to-cell spread, as a share of the average</dt><dd id="pl-c"></dd></div>
+      </dl>
+      <h3>Three challenges</h3>
+      <ol class="pl-goals" id="pl-goals">
+        <li>Get the average to about 20 (18 to 22).</li>
+        <li>Keep it there, but make the cells agree: spread below 40%.</li>
+        <li>Same average again, but make them disagree: spread above 110%.</li>
+      </ol>
+      <p class="pl-say" id="pl-say" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 </main>
@@ -236,14 +289,14 @@ function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePix
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 /* state that eases toward per-step targets */
-const S={loop:0,open:0,t:0,lab:{gene:0,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0}};
+const S={loop:0,open:0,t:0,lab:{gene:0,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0,sib:0}};
 const TGT=[
  {loop:0,open:0,lab:{gene:1,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0}},
  {loop:0,open:0,lab:{gene:1,prom:1,enh:0,tf:1,pol:0,mrna:0,hij:0,tis:0,hl:0}},
  {loop:1,open:1,lab:{gene:1,prom:1,enh:1,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0}},
  {loop:1,open:1,lab:{gene:0,prom:0,enh:0,tf:0,pol:1,mrna:1,hij:0,tis:0,hl:0}},
  {loop:1,open:.55,lab:{gene:1,prom:0,enh:0,tf:0,pol:0,mrna:1,hij:0,tis:0,hl:0}},
- {loop:1,open:1,lab:{gene:0,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0}},
+ {loop:1,open:1,lab:{gene:0,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:0,tis:0,hl:0,sib:1}},
  {loop:1,open:1,lab:{gene:1,prom:0,enh:0,tf:0,pol:0,mrna:0,hij:1,tis:1,hl:1}}
 ];
 function geo(){
@@ -280,6 +333,11 @@ let pols=[],mrnas=[],on=false,spawn=0,tele=0;
 /* a healthy reference cell, simulated in the background for comparison */
 let hOn=0,hN=0;
 function stepHealthy(dt){if(hOn===0&&rnd()<dt*.16)hOn=1;else if(hOn===1&&rnd()<dt*.5)hOn=0;if(hOn&&rnd()<dt*1.9)hN++;let d=0;for(let i=0;i<hN;i++)if(rnd()<dt/9)d++;hN-=d;}
+/* seven more cells with the same gene and the same rates; the eighth is the one on stage */
+const SIB=Array.from({length:7},()=>({on:0,n:0}));
+function stepSib(dt){for(const c of SIB){if(c.on===0&&rnd()<dt*.16)c.on=1;else if(c.on===1&&rnd()<dt*.5)c.on=0;if(c.on&&rnd()<dt*1.9)c.n++;let d=0;for(let i=0;i<c.n;i++)if(rnd()<dt/9)d++;c.n-=d;}}
+for(let k=0;k<1200;k++)stepSib(1/30);
+let kick=0; // seconds left of a burst the reader asked for
 /* a small patch of tissue: cells divide when the growth gene is stuck on */
 let cells=[],divT=0;
 function resetCells(){cells=[[.3,.5],[.5,.35],[.7,.55],[.45,.7],[.62,.3]].map(c=>({x:c[0],y:c[1],b:9}));}
@@ -294,9 +352,9 @@ function nearestU(px,py){let best=1e9,bu=0;for(let i=0;i<=NP;i+=4){const q=PTS[i
 function setHero(mode,t){hero.mode=mode;hero.timer=t||0;}
 function stepHero(dt){
   hero.flash=Math.max(0,hero.flash-dt*1.6);
-  const wantBound=(step===1&&hero.tries>=3)||step===2||step===3||((step===5||step===6)&&tele===1);
+  const wantBound=(step===1&&hero.tries>=3)||step===2||step===3||(step===4&&kick>0)||((step===5||step===6)&&tele===1);
   if(hero.mode==="bound"){
-    if(!wantBound||step===4){setHero("free",.9);const p=toPx(hero);p.y-=18;fromPx(p,hero);return;}
+    if(!wantBound){setHero("free",.9);const p=toPx(hero);p.y-=18;fromPx(p,hero);return;}
     const q=at(P);hero.px=q.x;hero.py=q.y-7;fromPx({x:hero.px,y:hero.py},hero);return;
   }
   if(wantBound&&hero.mode!=="go"){setHero("go");}
@@ -327,7 +385,8 @@ function stepGene(dt){
     const kon=step===6?3:.16,koff=step===6?.05:.5;
     if(tele===0&&rnd()<dt*kon)tele=1;else if(tele===1&&rnd()<dt*koff)tele=0;
   }
-  on=hero.mode==="bound"&&(step===3||((step===5||step===6)&&tele===1));
+  on=hero.mode==="bound"&&(step===3||(step===4&&kick>0)||((step===5||step===6)&&tele===1));
+  if(step===4&&hero.mode==="bound")kick=Math.max(0,kick-dt);
   if(on){spawn-=dt;if(spawn<=0){pols.push({u:P,age:0});spawn=.42+rnd()*.25;}}else spawn=.1;
   const v=(G-P)/2.4;
   for(const p of pols){p.u+=v*dt;p.age+=dt;}
@@ -338,9 +397,9 @@ function stepGene(dt){
 function tick(dt){
   S.t+=dt;
   const T=TGT[step],k=1-Math.exp(-dt*1.4),kl=1-Math.exp(-dt*3);
-  S.loop+=(T.loop-S.loop)*k;S.open+=(T.open-S.open)*k;
-  for(const n in S.lab)S.lab[n]+=(T.lab[n]-S.lab[n])*kl;
-  buildPts();stepTF(dt);stepHero(dt);stepGene(dt);stepHealthy(dt);stepCells(dt);
+  S.loop+=(T.loop-S.loop)*k;S.open+=((kick>0?1:T.open)-S.open)*k;
+  for(const n in S.lab)S.lab[n]+=((T.lab[n]||0)-S.lab[n])*kl;
+  buildPts();stepTF(dt);stepHero(dt);stepGene(dt);stepHealthy(dt);stepSib(dt);stepCells(dt);
   trT+=dt;while(trT>=.1){trT-=.1;TR.push({on:on?1:0,n:mrnas.length,h:hN});if(TR.length>TRN)TR.shift();}
 }
 
@@ -415,7 +474,7 @@ function draw(){
   label("promoter",pp.x-8,pp.y+32*K,S.lab.prom,"right");
   label("enhancer",en.x-16,en.y-12,S.lab.enh*(1-S.lab.hij),"right",`rgb(${ENH})`);
   label("misplaced antibody enhancer",en.x-16,en.y-14,S.lab.hij,"right",`rgb(${HOT})`);
-  drawTissue();
+  drawTissue();drawSib();
   label("transcription factor",hp.x,hp.y-22*K,S.lab.tf*(hero.mode==="bound"?.0:1),"center",`rgb(${BLUE})`);
   if(pols.length){const q=at(pols[pols.length-1].u);label("RNA polymerase",q.x,q.y+32*K,S.lab.pol);}
   if(mrnas.length){const m=mrnas[mrnas.length-1];label("mRNA",m.x,m.y-14*K,S.lab.mrna*.9,"center",SCAR);}
@@ -436,6 +495,17 @@ function drawTissue(){
     ctx.beginPath();ctx.arc(x,y,r*(.6+.4*g),0,7);ctx.fill();ctx.stroke();
     ctx.fillStyle=c.b<3?SCAR:"#98A0AD";ctx.beginPath();ctx.arc(x,y,r*.32,0,7);ctx.fill();}
   ctx.restore();ctx.restore();
+}
+function drawSib(){
+  const a=S.lab.sib;if(a<.02)return;
+  const bw=Math.min(178,W*.46),pitch=(bw-12)/4,bh=22+pitch*2+4,bx=W-bw-10,by=8,r=pitch*.41;
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle="rgba(14,17,22,.92)";ctx.strokeStyle=RULE;ctx.lineWidth=1;rrect(bx,by,bw,bh,8);ctx.fill();ctx.stroke();
+  ctx.font="10px "+MONO;ctx.textAlign="left";ctx.fillStyle=MUT;ctx.fillText("identical cells",bx+8,by+14);
+  for(let i=0;i<8;i++){const me=i===0,n=me?mrnas.length:SIB[i-1].n,act=me?on:SIB[i-1].on===1,x=bx+6+pitch*(i%4+.5),y=by+22+pitch*((i>>2)+.5);
+    ctx.fillStyle=`rgba(196,43,71,${(.08+.85*Math.min(1,n/14)).toFixed(3)})`;ctx.strokeStyle=me?INK:act?SCAR:"#4A5361";ctx.lineWidth=me||act?1.8:1;
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=INK;ctx.textAlign="center";ctx.font="500 "+Math.max(10,Math.round(r*.72))+"px "+MONO;ctx.fillText(String(n),x,y+r*.26);}
+  ctx.restore();
 }
 function drawTrace(){
   const x0=12,x1=W-12,top=SH+16,bh=9,ly=top+bh+20,lh=H-ly-8;
@@ -473,6 +543,7 @@ function setStep(i){
   nEl.textContent=String(i+1).padStart(2,"0")+" / "+String(TOT).padStart(2,"0");tEl.textContent=names[i];if(pEl)pEl.style.transform="scaleX("+((i+1)/TOT).toFixed(4)+")";
   live.textContent=`Step ${i+1} of ${TOT}: ${names[i]}`;
   if(i===1&&prev!==1){hero.tries=0;if(hero.mode!=="free")setHero("free",.4);else hero.timer=.4;}
+  kick=0;
   if(i<1&&hero.mode!=="free")setHero("free",.5);
   if(i===5||i===6)tele=1;if(i===6&&prev!==6){resetCells();divT=.8;}
   if(reduce)settle();
@@ -485,6 +556,8 @@ function pick(){
 }
 let pend=false;addEventListener("scroll",()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;pick();});}},{passive:true});
 addEventListener("resize",pick);
+
+document.getElementById("st-fire").addEventListener("click",()=>{setStep(4);kick=3.2;if(reduce)settle();});
 
 /* ---- loop ---- */
 let running=false,visible=false,last=0;
@@ -499,6 +572,82 @@ size();GE=geo();buildPts();
 for(let k=0;k<30;k++)tick(1/30);
 setStep(0);pick();draw();
 if(reduce)settle();
+})();
+</script>
+<script>
+/* ---------- Your turn: 96 cells running the same bursty gene ----------
+   Bursts arrive at random (f per hour), each makes a geometric number of mRNAs (mean b), and each mRNA
+   lasts an exponential time (mean L hours). Long-run counts are then negative binomial:
+   mean = f*b*L, variance = mean*(1+b). */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),cc=$("pl-cells"),hc=$("pl-hist");if(!cc)return;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,MONO='"IBM Plex Mono",ui-monospace,Menlo,monospace';
+const COLS=12,ROWS=8,N=COLS*ROWS,SPEED=.8; // simulated hours per second
+const cells=Array.from({length:N},()=>({n:0,ring:0}));
+let f=.5,b=10,L=3,hours=0,theory=[],mean=0,cv=0,xmax=40,goal=0;
+function step(dt){
+  const pf=1-Math.exp(-f*dt),pd=1-Math.exp(-dt/L),q=Math.log(b/(1+b));
+  for(const c of cells){
+    let d=0;for(let i=0;i<c.n;i++)if(Math.random()<pd)d++;c.n-=d;
+    if(Math.random()<pf){const k=Math.floor(Math.log(1-Math.random())/q);c.n+=k;if(k)c.ring=1;}
+  }
+  hours+=dt;
+}
+function run(h){for(let t=0;t<h;t+=.02)step(.02);for(const c of cells)c.ring=0;}
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h:r.height};}
+let A=fit(cc),B=fit(hc);
+function drawCells(){
+  const {x,w,h}=A,p=w/COLS,r=p*.43;x.clearRect(0,0,w,h);x.textAlign="center";x.textBaseline="middle";
+  cells.forEach((c,i)=>{const cx=p*(i%COLS+.5),cy=p*(Math.floor(i/COLS)+.5);
+    x.fillStyle=`rgba(196,43,71,${(.07+.9*Math.min(1,Math.sqrt(c.n/70))).toFixed(3)})`;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+    x.strokeStyle="#3A4150";x.lineWidth=1;x.stroke();
+    if(c.ring>0){x.strokeStyle=`rgba(255,194,203,${(c.ring*.9).toFixed(3)})`;x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();}
+    x.fillStyle="#F2F4F7";x.font="500 "+(c.n>999?r*.62:Math.min(15,r*.82))+"px "+MONO;x.fillText(c.n,cx,cy+.5);});
+}
+function drawHist(){
+  const {x,w,h}=B,x0=8,x1=w-8,y0=34,y1=h-24,bw=Math.max(1,Math.ceil(xmax/24)),nb=Math.ceil(xmax/bw),dx=(x1-x0)/nb;
+  const obs=new Array(nb).fill(0),th=new Array(nb).fill(0);
+  for(const c of cells)obs[Math.min(nb-1,Math.floor(c.n/bw))]++;
+  theory.forEach((p,k)=>{th[Math.min(nb-1,Math.floor(k/bw))]+=p*N;});
+  const top=Math.max(6,...th,...obs)*1.05,Y=v=>y1-v/top*(y1-y0);
+  x.clearRect(0,0,w,h);x.textBaseline="alphabetic";x.font="11px "+MONO;
+  x.fillStyle="#98A0AD";x.textAlign="left";x.fillText("bars: cells now",x0,18);x.fillStyle="#E9ECF1";x.textAlign="right";x.fillText("line: theory, once settled",x1,18);
+  x.fillStyle="#C42B47";obs.forEach((v,i)=>{if(v)x.fillRect(x0+i*dx+1,Y(v),Math.max(1,dx-2),y1-Y(v));});
+  x.strokeStyle="#E9ECF1";x.lineWidth=1.8;x.lineJoin="round";x.beginPath();th.slice(0,-1).forEach((v,i)=>{const px=x0+(i+.5)*dx;i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v));});x.stroke();
+  x.strokeStyle="#3A4150";x.lineWidth=1;x.beginPath();x.moveTo(x0,y1+.5);x.lineTo(x1,y1+.5);x.stroke();
+  x.fillStyle="#98A0AD";x.textAlign="left";x.fillText("0",x0,h-7);x.textAlign="center";x.fillText("mRNAs in a cell",w/2,h-7);x.textAlign="right";x.fillText(nb*bw+"+",x1,h-7);
+}
+function draw(){drawCells();drawHist();$("pl-clock").textContent="hour "+Math.floor(hours);}
+const SAY=[
+  "Start with any slider. The average only cares about all three multiplied together.",
+  "There it is. Now, many different settings give this same average. Try smaller bursts, fired more often.",
+  "Quiet cells: frequent small bursts average out. Now go the other way, with rare, large bursts.",
+  "Same gene, same average, very different cells. A measurement that blends millions of cells together would call these two genes identical. That is why we look at cells one at a time."];
+const lis=[...$("pl-goals").children];
+function goals(){
+  const m=Math.round(mean),near=m>=18&&m<=22,ok=[near,near&&cv<.4,near&&cv>1.1];
+  while(goal<3&&ok[goal])goal++;
+  lis.forEach((li,i)=>{li.classList.toggle("done",i<goal);li.classList.toggle("next",i===goal);});
+  if($("pl-say").textContent!==SAY[goal])$("pl-say").textContent=SAY[goal];
+}
+function read(){
+  f=+$("pl-f").value;b=+$("pl-b").value;L=+$("pl-l").value;
+  const put=(i,o,t)=>{$(o).textContent=t;$(i).setAttribute("aria-valuetext",t);};
+  const ev=60/f;put("pl-f","pl-fo",f>1?f.toFixed(1)+" times an hour":f===1?"once an hour":ev<120?"every "+Math.round(ev)+" min":"every "+(1/f).toFixed(1).replace(".0","")+" hours");
+  put("pl-b","pl-bo","about "+b+" mRNA"+(b>1?"s":""));put("pl-l","pl-lo","about "+L+" hour"+(L>1?"s":""));
+  mean=f*b*L;cv=Math.sqrt((1+b)/mean);xmax=Math.max(24,Math.ceil(mean+3*cv*mean));
+  const r=f*L;theory=[Math.pow(1+b,-r)];for(let k=0;k<xmax*2;k++)theory.push(theory[k]*(k+r)/(k+1)*b/(1+b));
+  $("pl-m").textContent=mean<10?mean.toFixed(1):Math.round(mean);$("pl-c").textContent=Math.round(cv*100)+"%";
+}
+["pl-f","pl-b","pl-l"].forEach(id=>$(id).addEventListener("input",()=>{read();goals();if(reduce)run(5*L);if(!on)draw();}));
+let on=false,last=0;
+function frame(ts){if(!on)return;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;step(dt*SPEED);for(const c of cells)c.ring=Math.max(0,c.ring-dt*2.2);draw();requestAnimationFrame(frame);}
+let vis=false;function go(v){v=v&&!reduce&&!document.hidden;if(v===on)return;on=v;if(on){last=0;requestAnimationFrame(frame);}}
+new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;go(vis);}).observe(cc.parentNode);
+document.addEventListener("visibilitychange",()=>go(vis));
+new ResizeObserver(()=>{A=fit(cc);B=fit(hc);if(!on)draw();}).observe(cc);
+read();goals();run(20);hours=0;draw();
 })();
 </script>
 </body>
